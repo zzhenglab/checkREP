@@ -1,0 +1,5 @@
+source,entry,oxidant,temperature_C,yield_pct,ee_pct,batch_id
+Table 1,4,DIAD,10,54,82,
+Table 1,6,DIAD,-35,78,91,
+SI S10,1,DIAD,10,62,81,
+SI S10,2,DIAD,-35,78,91,

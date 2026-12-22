@@ -26,6 +26,15 @@ def run(folder, name, command, exit_code=0):
 
 def examples():
     with TemporaryDirectory() as folder:
+        cross = [sys.executable, '-B', 'crosscheck.py']
+        log = subprocess.check_output(cross, cwd=root)
+        assert b'-35' in log and log.count(b'not established') == 2
+        assert b'ee match' in log and b'ee differ' in log
+        raw = (root / 'demo/Lam/comparison.csv').read_text(encoding='utf-8-sig')
+        test = Path(folder) / 'changed.csv'
+        test.write_text(raw.replace('SI S10,2,DIAD,-35,78,91,', 'SI S10,2,DIAD,-35,77,91,'), encoding='utf-8')
+        assert subprocess.check_output(cross + [str(test)], cwd=root).count(b'ee differ') == 2
+        print('Main table and SI    one match, one difference, neither batch confirmed')
         missing = ['presubmit.py', 'demo/Missing']
         first = run(folder, 'missing', missing, 2)
         assert first['after']['state'] == 'unresolved'

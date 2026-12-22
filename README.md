@@ -1,14 +1,18 @@
 # checkREP
 
-![checkREP, checks reaction yields and matches material properties to samples](docs/cover.svg)
+![checkREP, cross-checks the main text, supporting information and data](docs/cover.svg)
 
 Check whether a reader can recover a chemical comparison from the evidence supplied with a paper. The local checker reports missing records, inconsistent assignments and unsupported calculations. It writes a separate release and rechecks the resulting table. Original files stay unchanged.
+
+## Try the cover example
+
+Run `python crosscheck.py` from this folder. It compares two DIAD oxidation conditions across [the article and SI](demo/Lam/SOURCE.md) using a [four-row transcription](demo/Lam/comparison.csv). At −35 °C both report 78% yield and 91% ee. At +10 °C the pairs differ. Neither comparison establishes a common batch. The CSV describes the two sources, not an independent measurement. This worked example does not add a study to the benchmark.
 
 ## Use an agent
 
 Give a file-capable agent this instruction and attach the manuscript, SI and supporting tables.
 
-> Use https://github.com/zzhenglab/checkREP and follow SKILL.md. Check the central chemical comparison against the supplied evidence. Trace each value to its source, run the calculation, and tell me which missing record or conflicting assignment could change the choice. Preserve the originals and provide the report.
+> Use https://github.com/zzhenglab/checkREP and follow SKILL.md. Cross-check the main text, SI and data for chemical consistency. Match each sample, condition, unit and reported value to its source. Trace each value to its source, run the calculation, and tell me which missing record or conflicting assignment could change the choice. Preserve the originals and provide the report.
 
 The agent prepares one declared table at a time. The Python checker accepts that table and its scope. It cannot certify a whole paper, establish experimental provenance from numbers alone or execute authors’ programs.
 
