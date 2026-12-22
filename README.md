@@ -1,6 +1,6 @@
 # checkREP
 
-![checkREP, illustrated with two entries from a controlled test](docs/cover.svg)
+![checkREP, checks reaction yields and matches material properties to samples](docs/cover.svg)
 
 Check whether a reader can recover a chemical comparison from the evidence supplied with a paper. The local checker reports missing records, inconsistent assignments and unsupported calculations. It writes a separate release and rechecks the resulting table. Original files stay unchanged.
 
