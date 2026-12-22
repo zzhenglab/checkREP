@@ -1,0 +1,15 @@
+{
+  "table": "energies",
+  "domain": "M",
+  "identity_column": 1,
+  "x_column": 2,
+  "y_column": 3,
+  "headers": ["Compound", "Prediction (eV)", "Reference (eV)"],
+  "members": ["Benzene", "Toluene", "Ethylbenzene"],
+  "x_unit": "eV",
+  "y_unit": "eV",
+  "basis": "Synthetic example. Compare reference energies for three sample IDs.",
+  "conditions": "Illustrative gas-phase vertical ionization energies. These numbers were invented for software testing.",
+  "x_origin": "Synthetic estimates in materials/records.csv",
+  "y_origin": "Synthetic reference values in materials/records.csv"
+}

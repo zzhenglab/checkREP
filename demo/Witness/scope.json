@@ -1,0 +1,24 @@
+{
+  "table": "screen",
+  "domain": "R",
+  "identity_column": 1,
+  "x_column": 2,
+  "y_column": 3,
+  "headers": [
+    "entry",
+    "yield (%)",
+    "ee (%)"
+  ],
+  "members": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "x_unit": "%",
+  "y_unit": "%",
+  "basis": "Synthetic software test of automatic recovery from a second account of the same entry.",
+  "x_origin": "Illustrative isolated yield",
+  "y_origin": "Illustrative enantiomeric excess",
+  "conditions": "Two-enantiomer approximation. Synthetic inputs only."
+}

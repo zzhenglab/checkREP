@@ -1,0 +1,1 @@
+All values were invented for software tests. The molecule names are sample identifiers in this example. None of the values represents a literature measurement, a computation or an experimental observation. This example was created after the registered experiments.

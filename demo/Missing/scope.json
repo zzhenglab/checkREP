@@ -1,0 +1,49 @@
+{
+  "table": "runs",
+  "domain": "Q",
+  "identity_column": 1,
+  "x_column": 5,
+  "y_column": 6,
+  "headers": [
+    "Run",
+    "pH",
+    "Dose (g)",
+    "Time (min)",
+    "Measured (%)",
+    "Predicted (%)"
+  ],
+  "members": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+  ],
+  "x_unit": "%",
+  "y_unit": "%",
+  "basis": "Congo red removal on the tested settings. One controlled omission.",
+  "x_origin": "Experimental response, Table 3",
+  "y_origin": "Prediction in Table 3",
+  "conditions": "pH, adsorbent dose and contact time. Shared quadratic on the observed design geometry.",
+  "design": [
+    2,
+    3,
+    4
+  ],
+  "bounds": [
+    0,
+    100
+  ]
+}

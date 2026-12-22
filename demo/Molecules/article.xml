@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article>
+  <body>
+    <p>Synthetic software example. These invented numbers are neither experiments nor predictions for real molecules.</p>
+    <table-wrap id="energies">
+      <label>Table 1</label>
+      <caption><p>Illustrative vertical ionization energies</p></caption>
+      <table>
+        <thead><tr><th>Compound</th><th>Prediction (eV)</th><th>Reference (eV)</th></tr></thead>
+        <tbody>
+          <tr><td>Benzene</td><td>8.4</td><td>8.3</td></tr>
+          <tr><td>Toluene</td><td>8.8</td><td>8.6</td></tr>
+          <tr><td>Ethylbenzene</td><td>8.1</td><td>8.2</td></tr>
+        </tbody>
+      </table>
+    </table-wrap>
+  </body>
+</article>
