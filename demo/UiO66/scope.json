@@ -1,0 +1,29 @@
+{
+  "doi": "10.1039/d5ra02802g",
+  "table": "tab1",
+  "domain": "P",
+  "identity_column": 1,
+  "x_column": 3,
+  "y_column": 2,
+  "headers": [
+    "Samples",
+    "BET surface area (m2 g−1)",
+    "Pore volume (cm3 g−1)",
+    "Pore width (nm)"
+  ],
+  "members": [
+    "UiO-66",
+    "UiO-66@8-HQ",
+    "UiO-66-CH3",
+    "UiO-66-CH3@8-HQ",
+    "UiO-66-NH2",
+    "UiO-66-NH2@8-HQ"
+  ],
+  "x_unit": "cm3 g−1",
+  "y_unit": "m2 g−1",
+  "x_origin": "Pore volume in the article table",
+  "y_origin": "Specific surface area by BET analysis",
+  "basis": "Table 1, complete six-preparation comparison",
+  "conditions": "Nitrogen sorption, each reported preparation including each 8-HQ composite as a separate sample.",
+  "conflict": "The prose interchanges the methyl and amino pore volumes relative to Table 1. Physical assignment requires primary sample-linked sorption evidence."
+}

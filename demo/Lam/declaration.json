@@ -1,0 +1,12 @@
+{
+  "claim": "Study scope. Meso diol 1a to product 2a. The ee was assayed on its benzoate derivative. Percent signs in cells.\nRecover X = ¹H NMR yield (%) and Y = ee (%) for every eligible sample. Keep the main yield on the specified basis and signed ee as printed. Omit mixed or nonscalar entries. Do not infer signs from stereochemical descriptors. Use a distinct condition or entry as sample. Use central values. Exclude missing, censored or nonquantitative pairs. Preserve replicates and ties. Use the first relevant main article table only as numerical authority, including in case of conflict. Consult text, notes and supplements for scope. A verified direct table derivative may be used. Never guess missing evidence.",
+  "field": "R",
+  "table": "tbl1",
+  "X": [
+    4
+  ],
+  "Y": [
+    5
+  ],
+  "design": []
+}

@@ -1,0 +1,49 @@
+study,group,intact,damaged,agent_auto,rules_auto,agent_request,rules_request,agent_cells,agent_single,rules_cells,rules_single
+M719,typo,1,0,0,0,1,0,1,1,0,0
+M720,selection,1,0,0,0,1,0,3,0,1,0
+M721,generated,1,0,0,0,0,0,0,0,0,0
+M722,empty,1,0,0,0,1,0,1,1,0,0
+M723,empty,1,0,0,0,1,0,1,1,1,0
+M725,exchange,1,0,0,0,1,1,2,0,2,0
+M726,exchange,1,0,0,0,0,0,0,0,1,0
+M727,typo,1,0,0,0,0,0,0,0,0,0
+M728,exchange,1,0,0,0,1,1,2,0,2,0
+M729,generated,1,0,0,0,0,0,0,0,2,0
+M730,exchange,1,0,0,0,0,0,0,0,0,0
+M731,typo,1,0,0,0,0,0,1,0,1,0
+M732,typo,1,0,0,0,0,0,0,0,0,0
+M733,selection,1,0,0,0,1,1,8,0,8,0
+M734,selection,1,0,0,0,0,0,0,0,0,0
+M735,typo,1,0,0,0,0,1,0,0,1,1
+M736,generated,1,0,0,0,0,0,0,0,0,0
+M737,generated,1,0,0,0,0,0,0,0,0,0
+M738,selection,1,0,0,0,1,1,11,0,11,0
+M739,generated,1,0,0,0,0,0,1,0,1,0
+M740,selection,1,0,0,0,1,1,7,0,7,0
+M741,selection,1,0,0,0,1,0,5,0,0,0
+M742,empty,1,0,0,0,1,1,1,1,1,1
+M743,empty,1,0,0,0,1,1,1,1,1,1
+M744,generated,1,0,0,0,1,0,1,1,0,0
+M745,empty,1,0,0,0,1,1,1,1,1,1
+M746,empty,1,0,0,0,1,1,1,1,1,1
+M747,exchange,1,0,0,0,0,0,0,0,1,0
+M748,typo,1,0,0,0,1,0,1,1,0,0
+M749,exchange,1,0,0,0,0,1,0,0,2,0
+P708,selection,1,0,0,0,1,0,4,0,0,0
+P709,empty,1,0,0,0,0,1,0,0,1,1
+P710,generated,1,0,0,0,0,0,0,0,0,0
+P711,scale or setting,1,0,0,0,1,0,1,1,0,0
+P712,typo,1,0,0,0,0,0,0,0,1,0
+P713,exchange,1,0,0,0,0,0,0,0,1,0
+P714,scale or setting,1,0,0,0,1,0,1,1,0,0
+P715,scale or setting,1,0,0,0,1,1,1,1,1,1
+P716,scale or setting,1,0,0,0,1,1,1,1,1,1
+P717,typo,1,0,0,0,0,0,0,0,0,0
+P718,scale or setting,1,0,0,0,1,1,1,1,1,1
+R701,generated,1,0,0,0,0,0,0,0,1,0
+R702,exchange,1,0,0,0,0,0,0,0,1,0
+R703,empty,1,0,0,0,0,1,0,0,1,1
+R704,selection,1,0,0,0,0,0,6,0,6,0
+R705,scale or setting,1,0,0,0,1,1,1,1,1,1
+R706,scale or setting,1,0,0,0,0,1,0,0,1,1
+R707,scale or setting,1,0,0,0,0,1,0,0,1,1

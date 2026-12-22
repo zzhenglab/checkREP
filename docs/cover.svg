@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 262" width="1000" height="262">
+<title>checkREP | Controlled omission in asymmetric oxidation</title>
+<defs>
+<linearGradient id="bg" x1="0" x2="1"><stop stop-color="#edf4fc"/><stop offset=".56" stop-color="#fff"/><stop offset="1" stop-color="#f7f9fc"/></linearGradient>
+</defs>
+<rect width="1000" height="262" fill="url(#bg)"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#192734">
+<text x="36" y="87" font-size="58" letter-spacing="-2">check<tspan fill="#235EB5" font-weight="bold">REP</tspan></text>
+<text x="38" y="123" font-size="22">Research Evidence Package</text>
+<path d="M39 150H338" stroke="#99afc5"/>
+<text x="38" y="183" font-size="17">Trace the record. Repeat the calculation.</text>
+<text x="38" y="208" font-size="17">Check the chemical choice.</text>
+<g font-size="16" text-anchor="middle">
+<text x="694" y="38" font-size="19">Asymmetric oxidation of a meso diol</text>
+<rect x="425" y="60" width="536" height="133" fill="#fff" stroke="#425467"/>
+<rect x="426" y="149" width="534" height="43" fill="#e6effa"/>
+<path d="M425 104H961 M425 149H961" stroke="#a0aec0"/>
+<text x="490" y="87">Entry</text><text x="592" y="87">T (°C)</text><text x="689" y="87">Yield (%)</text><text x="786" y="87">ee (%)</text><text x="892" y="87">Major (%)</text>
+<text x="490" y="132">4</text><text x="592" y="132">+10</text><text x="689" y="132">54</text><text x="786" y="132">82</text><text x="892" y="132">49.14</text>
+<g fill="#174f9a"><text x="490" y="177">6</text><text x="592" y="177">−35</text><text x="689" y="177">78</text><text x="786" y="177">91</text><text x="892" y="177">74.49</text></g>
+<text x="692" y="227" fill="#405164">Entry 6 restored from Table 1 after a controlled omission</text>
+</g></g></svg>

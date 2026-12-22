@@ -1,0 +1,87 @@
+from pathlib import Path
+from collections import Counter
+import csv
+import json
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+root = Path(__file__).resolve().parents[1]
+
+
+def rows(name):
+    with (root / 'data' / (name + '.csv')).open(encoding='utf-8') as stream:
+        return list(csv.DictReader(stream))
+
+
+def run(folder, name, command, exit_code=0):
+    output = Path(folder) / name
+    result = subprocess.run([sys.executable, '-B', *command, '--out', str(output)],
+                            cwd=root, capture_output=True, text=True)
+    if result.returncode != exit_code:
+        raise RuntimeError(result.stdout + result.stderr)
+    report = 'comparison.json' if name == 'oxidation' else 'report.json'
+    return json.loads((output / report).read_text(encoding='utf-8'))
+
+
+def examples():
+    with TemporaryDirectory() as folder:
+        missing = ['presubmit.py', 'demo/Missing']
+        first = run(folder, 'missing', missing, 2)
+        assert first['after']['state'] == 'unresolved'
+        second = run(folder, 'restored', missing + ['--protected', 'demo/Protected/article.xml'])
+        assert float(second['after']['calculation']['values']['1']['observed']) == 32.63
+        print('Congo red    missing → 32.63% restored')
+        reaction = run(folder, 'oxidation', ['oxidation.py'])
+        for key, entry, value in [('incomplete', '4', 49.14), ('restored', '6', 74.49)]:
+            choice = reaction[key + '_selection']
+            assert choice['leaders'] == [entry] and choice['maximum'] == value
+        print('Oxidation    entry 4 → entry 6')
+        porous = run(folder, 'porous', ['presubmit.py', 'demo/UiO66'])
+        assert porous['status'] == 'Conditional on stated source'
+        values = porous['after']['calculation']['values']
+        assert porous['after']['calculation']['maxima'] == ['UiO-66-CH3']
+        a, b = values['UiO-66-CH3'], values['UiO-66-NH2']
+        assert a['Z'] > b['Z'] and a['X']/b['Y'] > b['X']/a['Y']
+        print('UiO-66       order reverses under the alternative assignment')
+
+
+def total(group, key):
+    return sum(int(r[key]) for r in group)
+
+
+def benchmark():
+    screened = rows('screening')
+    assert len({r['doi'].lower() for r in screened}) == len(screened) == 10797
+    ids = {r['doi'] for r in screened if r['eligible'] == '1'}
+    assert ids == {r['doi'] for r in rows('eligible')} and len(ids) == 5084
+    assert [total(screened, k) for k in ['initial','collection','assigned','paired']] == [2604,1000,314,305]
+    assert total([r for r in screened if r['initial']=='1'], 'eligible') == 1482
+    print('Screened', len(screened), 'Eligible', len(ids))
+    for name, size in [('main',180), ('holdout',48)]:
+        papers = rows(name)
+        assert len({r['study'] for r in papers}) == len(papers) == size
+        outcomes = ['intact','damaged','agent_auto','rules_auto','agent_request','rules_request','agent_single','rules_single']
+        totals = [total(papers, key) for key in outcomes]
+        assert totals == ([174,16,18,26,101,72,63,59] if name == 'main' else [48,0,0,0,23,19,15,13])
+        print(name, dict(zip(outcomes, totals)))
+        print('Returned cells', [total(papers, m+'_cells') for m in ('agent','rules')])
+        if name == 'holdout':
+            continue
+        for r in rows('intact'):
+            for measure in ['alerts','edits']:
+                assert total(papers, r['method'].lower()+'_intact_'+measure[:-1]) == int(r[measure])
+        losses = [r for r in papers if r['intact']=='1' and r['damaged']=='0']
+        assert len(losses)==158
+        assert set(Counter(r['group'] for r in papers).values()) == {30}
+        print('Losses / recovered by agent / recovered by rules')
+        for k in sorted({r['group'] for r in losses}):
+            group = [r for r in losses if r['group']==k]
+            print(k, len(group), total(group,'agent_request'), total(group,'rules_request'))
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('Run with Python assertions enabled.')
+    examples()
+    benchmark()

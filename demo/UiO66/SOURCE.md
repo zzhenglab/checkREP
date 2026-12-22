@@ -1,0 +1,3 @@
+J.-J. Cao, J.-L. Ge, Y. Gao and B.-K. Liao. Impact of amino and methyl groups on the loading capacity of UiO-66 for 8-hydroxyquinoline. RSC Advances 15, 20570–20588 (2025). https://doi.org/10.1039/d5ra02802g
+
+Table 1 and the sentence reporting unloaded pore volumes are excerpted from PMC12172650, with simplified XML wrapping. © The Royal Society of Chemistry 2025, [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). Non-commercial redistribution with attribution. Scope, analytical question and comparison are supplied by the present investigators. The caveat is from the archived editor run. The reader in the study received the literal table pairs, without the separate caveat or scope file.

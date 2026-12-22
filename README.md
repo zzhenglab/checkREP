@@ -1,5 +1,7 @@
 # checkREP
 
+![checkREP, illustrated with two entries from a controlled test](docs/cover.svg)
+
 Check whether a reader can recover a chemical comparison from the evidence supplied with a paper. The local checker reports missing records, inconsistent assignments and unsupported calculations. It writes a separate release and rechecks the resulting table. Original files stay unchanged.
 
 ## Use an agent
@@ -31,3 +33,24 @@ Copy a suitable example into a new directory. Replace the example article.xml an
 For a check against an independent CSV, try `python presubmit.py demo/Molecules --map demo/molecule_map.json --out linked`. The illustrative data are synthetic. Match by sample identifier, even if row order differs. A discrepancy with the source blocks a supported release.
 
 Read report.html for alerts and report.json for calculation details. Exit codes 0, 1 and 2 indicate a completed calculation, unsupported input and an unresolved check, respectively. A completed calculation can still have scientific limitations. The default run is offline and requires no API key. The agent guide and CSV cross-check are deployment aids and were not evaluated as interventions in the paper.
+
+## Reproduce three published-table examples
+
+Run `python tests/verify.py` to check all three examples and the benchmark counts offline. The omissions were introduced in copies for these tests.
+
+| Study | Check | Expected result |
+| --- | --- | --- |
+| [Congo red adsorption](https://doi.org/10.1038/s41598-026-50411-7) | Retrieve a missing measurement and refit the response surface | 32.63% restored from [Table 3](demo/Missing/SOURCE.md) |
+| [Asymmetric oxidation](https://doi.org/10.1021/jacs.4c13919) | Replay the archived request for entry 6 | Estimated major yield changes from 49.14% to 74.49% in [Table 1](demo/Lam/SOURCE.md) |
+| [UiO-66 derivatives](https://doi.org/10.1039/d5ra02802g) | Compare two sample assignments | The order depends on which assignment is used. [Source terms](demo/UiO66/SOURCE.md) restrict reuse of this excerpt to non-commercial purposes. |
+
+```sh
+python oxidation.py --out oxidation
+python presubmit.py demo/UiO66 --out porous
+```
+
+## Study data
+
+[Design and endpoints](docs/design.md) · [10,797 screened DOIs](data/screening.csv) · [5,084 eligible DOIs](data/eligible.csv) · [180 controlled challenges](data/main.csv) · [48 held-out studies](data/holdout.csv)
+
+The tests aggregate archived outcomes. Screening a paper does not imply that an agent attempted to reproduce it. Each demonstration retains its source and reuse terms.
