@@ -4,9 +4,13 @@ import csv
 import json
 import subprocess
 import sys
+import shutil
 from tempfile import TemporaryDirectory
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from paired import summarize
+from examples import calculate, FOLDER, REFERENCE
 
 
 def rows(name):
@@ -16,8 +20,8 @@ def rows(name):
 
 def run(folder, name, command, exit_code=0):
     output = Path(folder) / name
-    result = subprocess.run([sys.executable, '-B', *command, '--out', str(output)],
-                            cwd=root, capture_output=True, text=True)
+    result = subprocess.run([sys.executable, '-B', '-X', 'utf8', *command, '--out', str(output)],
+                            cwd=root, capture_output=True, text=True, encoding='utf-8')
     if result.returncode != exit_code:
         raise RuntimeError(result.stdout + result.stderr)
     report = 'comparison.json' if name == 'oxidation' else 'report.json'
@@ -26,7 +30,7 @@ def run(folder, name, command, exit_code=0):
 
 def examples():
     with TemporaryDirectory() as folder:
-        cross = [sys.executable, '-B', 'crosscheck.py']
+        cross = [sys.executable, '-B', '-X', 'utf8', 'crosscheck.py']
         log = subprocess.check_output(cross, cwd=root)
         assert b'-35' in log and log.count(b'not established') == 2
         assert b'ee match' in log and b'ee differ' in log
@@ -40,12 +44,12 @@ def examples():
         assert first['after']['state'] == 'unresolved'
         second = run(folder, 'restored', missing + ['--protected', 'demo/Protected/article.xml'])
         assert float(second['after']['calculation']['values']['1']['observed']) == 32.63
-        print('Congo red    missing → 32.63% restored')
+        print('Congo red    missing -> 32.63% restored')
         reaction = run(folder, 'oxidation', ['oxidation.py'])
         for key, entry, value in [('incomplete', '4', 49.14), ('restored', '6', 74.49)]:
             choice = reaction[key + '_selection']
             assert choice['leaders'] == [entry] and choice['maximum'] == value
-        print('Oxidation    entry 4 → entry 6')
+        print('Oxidation    entry 4 -> entry 6')
         porous = run(folder, 'porous', ['presubmit.py', 'demo/UiO66'])
         assert porous['status'] == 'Conditional on stated source'
         values = porous['after']['calculation']['values']
@@ -53,6 +57,43 @@ def examples():
         a, b = values['UiO-66-CH3'], values['UiO-66-NH2']
         assert a['Z'] > b['Z'] and a['X']/b['Y'] > b['X']/a['Y']
         print('UiO-66       order reverses under the alternative assignment')
+        sample = Path(folder) / 'molecules'
+        shutil.copytree(root / 'demo/Molecules', sample)
+        cmd = ['presubmit.py', str(sample), '--map', 'demo/molecule_map.json']
+        good = run(folder, 'mapped', cmd)
+        assert good['source_check']['received']['compared_values'] == 6
+        assert not good['source_check']['released']['issues']
+        records = sample / 'materials/records.csv'
+        with records.open(encoding='utf-8-sig', newline='') as f:
+            table = list(csv.reader(f))
+        table[2][1], table[3][1] = table[3][1], table[2][1]
+        with records.open('w', encoding='utf-8', newline='') as f:
+            csv.writer(f).writerows(table)
+        bad = run(folder, 'swapped', cmd, 2)
+        assert bad['status'] == 'Unresolved' and not bad['changes']
+        assert {x['sample'] for x in bad['source_check']['released']['issues']} == {'Benzene', 'Toluene'}
+        print('Sample IDs   reordered records match, swapped measurements remain unresolved')
+
+
+def paired_checks():
+    n, missing, count, result = summarize()
+    assert (n, missing, count) == (628, 9, 305)
+    assert result == {'P': (29, 53, 25, 1), 'N': (44, 58, 19, 5), 'I': (53, 84, 34, 3),
+                      'P+N': (21, 34, 14, 1), 'P+N+I': (20, 33, 14, 1)}
+    print(f"Paired support: {result['P+N'][1]}/{count} ({result['P+N'][1]/count:.1%})")
+    with TemporaryDirectory() as folder:
+        for case, (target, tolerance, unit) in REFERENCE.items():
+            source = FOLDER / (case + '.csv')
+            value = calculate(case, source)
+            assert abs(value - target) <= tolerance
+            lines = source.read_text(encoding='utf-8').splitlines()
+            path = Path(folder) / source.name
+            path.write_text('\n'.join(lines[:1] + lines[:0:-1]), encoding='utf-8')
+            assert calculate(case, path) == value
+            changed = {'M10087': ('2.67', '6.67'), 'R30075': ('5.3', '6.3')}[case]
+            path.write_text(path.read_text(encoding='utf-8').replace(*changed), encoding='utf-8')
+            assert abs(calculate(case, path) - target) > tolerance
+            print(f'{case} {value:.6f} {unit}, stable to row order and sensitive to changed input')
 
 
 def total(group, key):
@@ -108,6 +149,8 @@ def benchmark():
         totals = [total(papers, key) for key in outcomes]
         assert totals == ([174,16,18,26,101,72,63,59] if name == 'main' else [48,0,0,0,23,19,15,13])
         print(name, dict(zip(outcomes, totals)))
+        if name == 'main':
+            print(f'Controlled recovery: {totals[1]} to {totals[4]} of {size} ({totals[4]/totals[1]:.1f}-fold)')
         print('Returned cells', [total(papers, m+'_cells') for m in ('agent','rules')])
         if name == 'holdout':
             continue
@@ -126,5 +169,6 @@ def benchmark():
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with Python assertions enabled.')
+    paired_checks()
     examples()
     benchmark()
