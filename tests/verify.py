@@ -139,6 +139,25 @@ def repositories(screened):
     print('Selected', len(selected), 'with GitHub', len(linked), 'distinct projects', len(projects))
 
 
+def comparisons():
+    levels, fits, choices = (rows(k) for k in ('levels', 'refits', 'choices'))
+    for data, size in ((levels, 100), (fits, 66), (choices, 120)):
+        assert len({v['doi'] for v in data}) == len(data) == size
+    assert total(levels, 'records') == 955
+    supported = [total(levels, 'L' + str(i)) for i in range(1, 6)]
+    assert supported == [94, 95, 97, 98, 98]
+    print('Information levels', supported)
+    assert total(fits, 'runs') == 1082
+    disagreements = [v for v in fits if v['compatible'] == '0']
+    assert (len(disagreements), total(disagreements, 'shared')) == (30, 24)
+    print('Shared optimum despite numerical disagreement', total(disagreements, 'shared'), 'of', len(disagreements))
+    assert total(choices, 'n') == 868
+    assert Counter(v['exact_none'] for v in choices) == {'open': 105, 'yes': 15}
+    status = Counter(v['leader_status'] for v in choices)
+    assert status == {'confirmed': 66, 'rejection': 31, 'replaced': 6, 'open': 17}
+    print('One link restored', dict(status))
+
+
 def benchmark():
     screened = rows('screening')
     repositories(screened)
@@ -184,5 +203,6 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with Python assertions enabled.')
     paired_checks()
+    comparisons()
     examples()
     benchmark()

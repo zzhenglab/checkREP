@@ -28,6 +28,14 @@ The output records the requested and returned model IDs, usage, code, text logs 
 
 The supplied questions enable independent attempts using different evidence and models. Recreating the original sessions would require their input bundles, model configuration and assessment procedure. Run `python tests/test_scripts/trial.py` to test the interface offline with a simulated API response.
 
+## Chemical comparisons
+
+Each file contains one row per article in that analysis. Use the DOI to identify overlap between cohorts. These are study outcomes, not copies of published experimental tables.
+
+- [Information levels](../data/levels.csv). L1 to L5 are binary indicators of joint support as the description of the same evidence becomes more explicit. `records` counts paired observations. R, P, M and Q denote reactions, porous solids, molecular properties and refits.
+- [Response surfaces](../data/refits.csv). `compatible` indicates agreement within the reported precision. `shared` indicates at least one common maximizing setting. `unique` denotes the same unique maximizer.
+- [Chemical choices](../data/choices.csv). `n` counts paired observations. The initial leader can be confirmed (yes), excluded (no) or unresolved (open) with zero, one or two correspondences restored, at printed values or allowing for rounding. `leader_status` distinguishes exclusion alone (rejection) from identification of a replacement (replaced) after restoring the first link at printed values.
+
 ## Controlled evidence tests
 
 [main.csv](../data/main.csv) gives archived outcomes by study for a separate intervention experiment. Its local identifiers do not join to the screening register. The main series contains 120 paired chemical comparisons and 60 response surface refits. There are 30 studies per assigned defect. The 48 held-out studies are analysed separately. These challenges were introduced into copies and say nothing about the prevalence of such problems in the publications.
