@@ -58,7 +58,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',help='demo or path to runs.csv')
  p.add_argument('--bounds',nargs=2);p.add_argument('--joint',action='store_true');p.add_argument('--out',type=Path,required=True)
  args=p.parse_args();demo=args.source=='demo'
- f=Path(__file__).resolve().parent/'demo'/'CongoRed'/'runs.csv'if demo else Path(args.source)
+ f=Path(__file__).resolve().parents[1]/'demo'/'CongoRed'/'runs.csv'if demo else Path(args.source)
  try:out=test(read(f),args.bounds or (['0','100']if demo else None),args.joint)
  except (ValueError,ArithmeticError,KeyError,OSError,csv.Error)as e:out={'status':'blocked','reason':str(e)}
  with args.out.open('x',encoding='utf-8')as w:json.dump(out,w,allow_nan=False,ensure_ascii=False,indent=2)
