@@ -1,0 +1,185 @@
+doi,pmcid,repository,source,role,availability_section,checked_on,http_status,readme_status,cites_doi,install_hint,run_hint
+10.1002/advs.202101074,PMC8760175,https://github.com/jiali1025/Prediction_of_Molecular_Optical_Properties,hyperlink,both,1,2026-12-17,200,200,0,0,0
+10.1002/advs.202406216,PMC11600200,https://github.com/tiany0321/noise-aware-strategy,hyperlink,data,1,2026-12-17,200,200,1,0,0
+10.1002/advs.74971,PMC13252622,https://github.com/CH324955/SPARK-AEM,hyperlink,code or model,0,2026-12-17,200,200,0,0,0
+10.1002/advs.76354,PMC13383709,https://github.com/Nikoo-Ghn/FishingROD,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1002/anie.202510400,PMC12462744,https://github.com/yushuhankungfuGigi/Colorimetric_Dye_Array,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.1002/cphc.202500039,PMC12677721,https://github.com/Goh-Lab/Datasets-for-TiO2-Generate-by-HTP,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.1002/smo2.70082,PMC13443980,https://github.com/KindXiaoming/pykan,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1016/j.isci.2024.109200,PMC10901077,https://github.com/BasirAkbar/xgboost_perovskite,hyperlink,both,1,2026-12-17,200,404,,,
+10.1016/j.isci.2024.109200,PMC10901077,https://github.com/kostergroup/Perovskite-Device-Doctor,hyperlink,prior resource,0,2026-12-17,200,200,0,0,0
+10.1016/j.jpha.2025.101242,PMC12246612,https://github.com/deepchem/deepchem,hyperlink,prior resource,0,2026-12-17,200,200,0,1,0
+10.1016/j.jpha.2025.101242,PMC12246612,https://github.com/shuoliu0-0/FH-GNN,hyperlink,code or model,0,2026-12-17,200,200,0,0,1
+10.1016/j.patter.2020.100192,PMC7892357,https://github.com/DeepHeisenberg/Time-of-flight-Mass-spectra-analysis,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1016/j.patter.2023.100799,PMC10499867,https://github.com/molmd/custodian,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1016/j.patter.2023.100799,PMC10499867,https://github.com/molmd/mdproptools,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1016/j.patter.2023.100799,PMC10499867,https://github.com/molmd/mispr,hyperlink,prior resource,1,2026-12-17,200,200,0,0,0
+10.1016/j.patter.2023.100799,PMC10499867,https://github.com/molmd/pymatgen,hyperlink,prior resource,1,2026-12-17,200,404,,,
+10.1016/j.patter.2023.100799,PMC10499867,https://github.com/rashatwi/combat,hyperlink,data,1,2026-12-17,200,200,0,0,0
+10.1021/acs.iecr.5c04806,PMC12947673,https://github.com/gokhanonderaksu/COFSpace,hyperlink,prior resource,0,2026-12-17,200,404,,,
+10.1021/acs.iecr.5c04806,PMC12947673,https://github.com/hilalozyurt/ReDD-hypoCOFs_ML,hyperlink,both,0,2026-12-17,200,200,0,0,0
+10.1021/acs.jcim.3c00329,PMC10498440,https://github.com/PEJpOhno/SMiPoly,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1021/acs.jcim.3c00649,PMC10369492,https://github.com/Goodman-lab/CONFPASS,hyperlink,code or model,0,2026-12-17,200,200,1,0,1
+10.1021/acs.jcim.5c00499,PMC12381849,https://github.com/Shiyun-Shelly-Liu/MPhil,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1021/acs.jcim.5c02123,PMC12728950,https://github.com/TieuLongPhan/SynKit,hyperlink,both,1,2026-12-17,200,200,1,1,0
+10.1021/acs.jcim.6c01026,PMC13417872,https://github.com/Prospero1988/NMR-AI_part4,hyperlink,code or model,1,2026-12-17,200,200,0,0,1
+10.1021/acs.jcim.6c03207,PMC13799290,https://github.com/MolecularAI/aizynthfinder,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1021/acs.jcim.6c03207,PMC13799290,https://github.com/moyiming1/Retrosynthesis-pathway-ranking,hyperlink,prior resource,1,2026-12-17,200,200,0,0,1
+10.1021/acs.jcim.6c03207,PMC13799290,https://github.com/yujiag21/Route-Scoring-with-Expert-Augmentation,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1021/acs.jctc.2c00004,PMC9097286,https://github.com/lucerlab/GMM-NEA,hyperlink,code or model,0,2026-12-17,200,200,1,0,1
+10.1021/acs.jctc.2c00004,PMC9097286,https://github.com/qcexval/GMM-NEA,hyperlink,code or model,0,2026-12-17,200,200,1,0,1
+10.1021/acs.jctc.6c00235,PMC13173537,https://github.com/haoran-ni/CubeSTM,hyperlink,uncertain,1,2026-12-17,200,200,0,0,0
+10.1021/acs.jctc.6c00235,PMC13173537,https://github.com/haoran-ni/Genarris-Interfaces,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1021/acs.jctc.6c01212,PMC13811412,https://github.com/brockdyer03/multipole,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1021/acs.jpcc.5c01483,PMC12086843,https://github.com/tdytjd/MMM_flexibility,hyperlink,code or model,0,2026-12-17,200,200,0,0,1
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/acesuit/mace,plain text,prior resource,,,,,,,
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/ICAMS/grace-tensorpotential,plain text,prior resource,,,,,,,
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/jhaens/amaceing_toolkit,plain text,code or model,,,,,,,
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/lab-cosmo/upet,plain text,prior resource,,,,,,,
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/MDIL-SNU/SevenNet,plain text,prior resource,,,,,,,
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/microsoft/mattersim,plain text,prior resource,,,,,,,
+10.1021/acs.jpclett.6c02067,PMC13573618,https://github.com/orbital-materials/orb-models,plain text,prior resource,,,,,,,
+10.1021/acs.oprd.6c00166,PMC13386533,https://github.com/ClickFF/density-nD,hyperlink,both,1,2026-12-17,200,404,,,
+10.1021/acsami.4c01641,PMC11040585,https://github.com/gokhanonderaksu/COFS_CO2CH4_ML,hyperlink,code or model,0,2026-12-17,200,404,,,
+10.1021/acscatal.5c01785,PMC12054366,https://github.com/Lei2123/coordinate-files,hyperlink,data,1,2026-12-17,200,404,,,
+10.1021/acscatal.5c04191,PMC12363268,https://github.com/diegonti/mxgap,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1021/acscentsci.5c02031,PMC12947288,https://github.com/georg-wuitschik-Roche/zScore-App,hyperlink,both,1,2026-12-17,200,200,1,0,1
+10.1021/acsnano.6c06255,PMC13422007,https://github.com/Teoroo-CMC/Batt-SLM,hyperlink,data,0,2026-12-17,200,200,1,1,1
+10.1021/acsnanoscienceau.4c00015,PMC11342344,https://github.com/chem-william/one_class_smbj,hyperlink,code or model,0,2026-12-17,200,200,0,0,0
+10.1021/acsomega.2c02253,PMC9161419,https://github.com/XiyuanQuantitative-Technology/Adversarial-generation,hyperlink,code or model,0,2026-12-17,404,,,,
+10.1021/acsomega.2c06378,PMC9753166,https://github.com/jensengroup/HeckQM,hyperlink,code or model,0,2026-12-17,200,200,1,1,1
+10.1021/acsomega.4c08313,PMC11579935,https://github.com/lhlc67/DH_And_NaCl_datas,hyperlink,data,1,2026-12-17,200,200,0,0,0
+10.1021/acsomega.5c01304,PMC12177746,https://github.com/tohid-1222/High_Entropy_Alloy,hyperlink,both,1,2026-12-17,200,200,0,0,0
+10.1021/acsomega.5c04133,PMC12311858,https://github.com/Bessagg/FreezeCastingPredict,hyperlink,both,1,2026-12-17,200,200,0,0,1
+10.1021/acsomega.5c10417,PMC13044633,https://github.com/osita-sunday-nnyigide/Heat-of-Combusition-Prediction,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1021/acsomega.5c13630,PMC13216938,https://github.com/aibs-amrita/Solubility-Prediction,hyperlink,both,1,2026-12-17,200,404,,,
+10.1021/acsomega.6c06094,PMC13737017,https://github.com/shahzebali0/Weighted_Views_Transformer,hyperlink,code or model,1,2026-12-17,200,200,0,0,1
+10.1021/acsomega.6c11174,PMC13810954,https://github.com/kharisecario/FgIR,hyperlink,code or model,0,2026-12-17,200,200,1,0,0
+10.1021/acspolymersau.3c00029,PMC10870752,https://github.com/olsenlabmit/Polymer-Ensemble-Similarity,hyperlink,code or model,1,2026-12-17,200,200,1,0,1
+10.1021/jacs.3c04030,PMC10347548,https://github.com/FelixWodaczek/surface_classify,hyperlink,both,0,2026-12-17,200,200,0,0,1
+10.1021/jacs.5c20253,PMC13195659,https://github.com/Quantum-Accelerators/qmof_thermo,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1021/jacs.6c15837,PMC13787301,https://github.com/SigmanGroup/Betaine-Catalyst,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1021/jacsau.5c01112,PMC12728600,https://github.com/lalaheihaihei/catalyticLAM,hyperlink,code or model,1,2026-12-17,200,200,0,0,1
+10.1021/jacsau.6c00041,PMC13291874,https://github.com/MaResearchLab/supramolecular-polymer-blends-ML,hyperlink,data,0,2026-12-17,200,404,,,
+10.1021/polymscitech.6c00079,PMC13811307,https://github.com/AmberbirMehabaw/PolyCLIP,hyperlink,both,1,2026-12-17,200,200,0,0,0
+10.1038/s41467-021-22951-1,PMC8102565,https://github.com/rxn4chemistry/smiles2actions,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s41467-023-42863-6,PMC10624870,https://github.com/DeepSorption/DeepSorption1.0,hyperlink,code or model,1,2026-12-17,200,200,1,0,1
+10.1038/s41467-024-54631-1,PMC11599572,https://github.com/deepmodeling/deepmd-kit,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1038/s41467-025-57134-9,PMC11865551,https://github.com/BoothGroup/evcont,hyperlink,both,1,2026-12-17,200,200,0,1,0
+10.1038/s41467-025-63852-x,PMC12488997,https://github.com/BingqingCheng/cace,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1038/s41467-025-63852-x,PMC12488997,https://github.com/BingqingCheng/cace-lr-fit,hyperlink,both,1,2026-12-17,200,200,0,0,0
+10.1038/s41467-026-69993-x,PMC13061888,https://github.com/deepmodeling/deepmd-kit,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1038/s41467-026-69993-x,PMC13061888,https://github.com/lipelopesoliveira/flames,hyperlink,uncertain,1,2026-12-17,200,200,0,1,0
+10.1038/s41467-026-72535-0,PMC13402804,https://github.com/JieChen2020/Data-analysis-tools-for-EDA-HTE,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1038/s41467-026-72945-0,PMC13376211,https://github.com/kaipai-ren/DeePEST-OS,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s41467-026-73627-7,PMC13396671,https://github.com/lantunes/CrystaLLM,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1038/s41467-026-73627-7,PMC13396671,https://github.com/Turningl/MGT,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s41467-026-74776-5,PMC13443543,https://github.com/AndrewYounghunKim/Gas-Lattice-in-MOF,hyperlink,both,1,2026-12-17,200,200,1,0,0
+10.1038/s41467-026-77119-6,PMC13612592,https://github.com/FuJiabo-NEU/ML-AM-alloy-design,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s41467-026-78213-5,PMC13736912,https://github.com/Billy-Liu-DUT/G-Frame,hyperlink,code or model,1,2026-12-17,200,404,,,
+10.1038/s41563-022-01374-3,PMC7613869,https://github.com/SeyedMohamadMoosavi/tools-cp-porousmat,hyperlink,code or model,1,2026-12-17,200,200,1,1,0
+10.1038/s41586-026-11160-9,PMC13830132,https://github.com/microsoft/retrochimera,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1038/s41597-023-02089-z,PMC10060421,https://github.com/kg4sci/electrocatalytic_db,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1038/s41597-023-02089-z,PMC10060421,https://github.com/pymupdf/PyMuPDFPyMuPDF,hyperlink,prior resource,1,2026-12-17,404,,,,
+10.1038/s41597-023-02116-z,PMC10119274,https://github.com/arung-northwestern/pacmof,hyperlink,prior resource,0,2026-12-17,200,404,,,
+10.1038/s41597-023-02116-z,PMC10119274,https://github.com/danieleongari/EQeq,hyperlink,prior resource,0,2026-12-17,200,200,0,0,1
+10.1038/s41597-023-02116-z,PMC10119274,https://github.com/IBM/pymser,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1038/s41597-023-02116-z,PMC10119274,https://github.com/SimonEnsemble/mpn_charges,hyperlink,prior resource,0,2026-12-17,200,200,0,0,1
+10.1038/s41597-023-02116-z,PMC10119274,https://github.com/st4sd/nanopore-adsorption-experiment,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s41597-025-05929-2,PMC12521594,https://github.com/longddda/The-code-related-to-generating-CMCDS-datasets,hyperlink,code or model,1,2026-12-17,200,200,0,0,1
+10.1038/s41597-025-06295-9,PMC12748678,https://github.com/PPW6/Auto_fig_extractor,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1038/s41597-025-06295-9,PMC12748678,https://github.com/WileyLabs/tdm-client,hyperlink,prior resource,0,2026-12-17,200,200,0,1,0
+10.1038/s41597-026-07260-w,PMC13096289,https://github.com/TieuLongPhan/SynRXN,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1038/s41597-026-08121-2,PMC13816938,https://github.com/igor-volgin/MICROSCAN_database,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s41597-026-08121-2,PMC13816938,https://github.com/zhengGroupDEV/mPSAT,hyperlink,prior resource,1,2026-12-17,200,200,0,0,0
+10.1038/s41598-022-20009-w,PMC9492707,https://github.com/molmd/mdproptools,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1038/s41598-022-20009-w,PMC9492707,https://github.com/molmd/mispr,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1038/s41598-022-20009-w,PMC9492707,https://github.com/rashatwi/mispr-dataset,hyperlink,data,1,2026-12-17,200,200,0,0,0
+10.1038/s41598-024-54513-y,PMC10897462,https://github.com/Kiranarif001/Paper-data,hyperlink,code or model,1,2026-12-17,200,404,,,
+10.1038/s41598-025-01250-5,PMC12078725,https://github.com/equivar/equivar_eval,plain text,code or model,,,,,,,
+10.1038/s41598-025-97956-7,PMC12041539,https://github.com/Deceptrax123/An-edge-sensitivity-based-gradient-attack-on-GIN-for-inductive-problems,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1038/s41598-026-44340-8,PMC13136365,https://github.com/samfkh/MOF-H2-ML-ANN-EO,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1038/s42004-026-01894-y,PMC12913628,https://github.com/rxn4chemistry/rxnfp,hyperlink,prior resource,0,2026-12-17,200,200,0,1,0
+10.1038/s42004-026-01894-y,PMC12913628,https://github.com/su-group/PhotoCat,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1038/s42004-026-02046-y,PMC13639067,https://github.com/rxn4chemistry/sac-finetuning,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1038/s42256-026-01283-z,PMC13585549,https://github.com/schwallergroup/gollum,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.1038/s43588-026-01017-6,PMC13593570,https://github.com/schwallergroup/bh-hte-ood,hyperlink,both,1,2026-12-17,200,200,1,1,1
+10.1038/s44286-026-00392-1,PMC13212158,https://github.com/khaller93/graphdb-free,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1038/s44286-026-00392-1,PMC13212158,https://github.com/owlcs/owlapi,hyperlink,prior resource,0,2026-12-17,200,200,0,0,0
+10.1038/s44286-026-00392-1,PMC13212158,https://github.com/sustainable-processes/KG4DT,hyperlink,code or model,1,2026-12-17,200,404,,,
+10.1039/d0sc06222g,PMC8179398,https://github.com/DrSouravChemEng/GlyMecH,hyperlink,code or model,0,2026-12-17,200,200,0,0,0
+10.1039/d1sc03564a,PMC8580106,https://github.com/aiqm/torchani,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1039/d1sc03564a,PMC8580106,https://github.com/charnley/rmsd,hyperlink,prior resource,1,2026-12-17,200,404,,,
+10.1039/d1sc03564a,PMC8580106,https://github.com/deepmodeling/deepmd-kit,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1039/d1sc03564a,PMC8580106,https://github.com/libAtoms/QUIP,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1039/d1sc03564a,PMC8580106,https://github.com/MMunibas/PhysNet,hyperlink,prior resource,1,2026-12-17,200,200,0,0,1
+10.1039/d1sc06324c,PMC9214916,https://github.com/sanha0213/MolE8,hyperlink,code or model,1,2026-12-17,200,404,,,
+10.1039/d2dd00003b,PMC9358752,https://github.com/aspuru-guzik-group/GA,hyperlink,prior resource,0,2026-12-17,200,200,0,0,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/aspuru-guzik-group/JANUS,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/aspuru-guzik-group/stoned-selfies,hyperlink,prior resource,0,2026-12-17,200,200,0,0,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/BenevolentAI/guacamol,hyperlink,prior resource,0,2026-12-17,200,200,0,1,0
+10.1039/d2dd00003b,PMC9358752,https://github.com/cieplinski-tobiasz/smina-docking-benchmark,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/connorcoley/scscore,hyperlink,prior resource,0,2026-12-17,200,200,0,0,0
+10.1039/d2dd00003b,PMC9358752,https://github.com/jules-leguy/EvoMol,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/lich-uct/syba,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/reymond-group/RAscore,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1039/d2dd00003b,PMC9358752,https://github.com/wengong-jin/multiobj-rationale,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1039/d2dd00078d,PMC9923804,https://github.com/Robert-Forrest/EvolutionaryDesignOfBMGs,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1039/d2sc04322j,PMC9627715,https://github.com/ShuHuang/batterybert,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1039/d2sc04322j,PMC9627715,https://github.com/ShuHuang/batterydataextractor,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1039/d2sc06761g,PMC10321482,https://github.com/peterspackman/occ,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1039/d4fd00076e,PMC11411500,https://github.com/manucordova/ProbAsn,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.1039/d4sc02156h,PMC11459438,https://github.com/theOsaroJ/Active-Learning-of-alchemical-adsorption-simulations-towards-a-universal-adsorption-model,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1039/d4sc05900j,PMC11650379,https://github.com/Intelligent-molecular-systems/Inverse_copolymer_design,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.1039/d4sc07438f,PMC11784282,https://github.com/uowoolab/MOSAEC-DB,hyperlink,code or model,1,2026-12-17,200,200,1,0,1
+10.1039/d5dd00109a,PMC12091091,https://github.com/Au-4/mofchecker_2.0,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1039/d5dd00130g,PMC12355204,https://github.com/schwallergroup/TangoStar,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1039/d5dd00465a,PMC12878001,https://github.com/hesther/templatecorr,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1039/d5dd00465a,PMC12878001,https://github.com/MolecularAI/reaction_utils,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1039/d5dd00465a,PMC12878001,https://github.com/yvsgrndjn/USPTO_balance,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1039/d5sc07752d,PMC12758484,https://github.com/chemwangl/Active-learning-for-self-healing-polyurethane-materials,hyperlink,code or model,0,2026-12-17,200,200,0,0,0
+10.1039/d5sc09468b,PMC12893120,https://github.com/fxcoudert/citable-data,hyperlink,data,1,2026-12-17,200,200,0,0,0
+10.1039/d6dd00275g,PMC13618208,https://github.com/CRMMacDonald/Accessible-QSPR-Supplementary-Files,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1039/d6me00088f,PMC13637804,https://github.com/snaserib/COSMO-NET-Paper,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1039/d6mh01249c,PMC13569083,https://github.com/123cpb/nfml,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1039/d6ra06513a,PMC13487535,https://github.com/yitiankong-mk/Phase-Aware-IR,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.1039/d6ra07208a,PMC13760611,https://github.com/FaisalbaigKTK/perovskite-ink-public,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1039/d6sc01323f,PMC13262262,https://github.com/suongbatran/one_step_retro_failure_mode,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.1039/d6sc01583b,PMC13224293,https://github.com/digital-synthesis-lab/autoir,hyperlink,code or model,1,2026-12-17,200,200,1,1,0
+10.1039/d6sc01583b,PMC13224293,https://github.com/digital-synthesis-lab/automatic-ir-id,hyperlink,code or model,1,2026-12-17,200,200,1,0,0
+10.1039/d6sc01583b,PMC13224293,https://github.com/digital-synthesis-lab/mkite_infrared,hyperlink,code or model,1,2026-12-17,404,,,,
+10.1039/d6sc01583b,PMC13224293,https://github.com/mkite-group/mkite-infrared,hyperlink,code or model,0,2026-12-17,404,,,,
+10.1039/d6sc04941a,PMC13579535,https://github.com/acesuit/mace,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.1039/d6sc04941a,PMC13579535,https://github.com/facebookresearch/fairchem,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1039/d6sc04941a,PMC13579535,https://github.com/lab-cosmo/shiftml,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1063/5.0287423,PMC12818351,https://github.com/vvoelz/biceps,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.1093/bioinformatics/btad354,PMC10281859,https://github.com/JosieHong/3DMolMS,hyperlink,code or model,0,2026-12-17,200,200,0,1,0
+10.1093/bioinformatics/btaf355,PMC12234999,https://github.com/li-2023/CSGL,hyperlink,code or model,0,2026-12-17,200,200,0,0,0
+10.1126/sciadv.aea1557,PMC13644750,https://github.com/isayevlab/aimnetcentral,hyperlink,code or model,1,2026-12-17,200,200,0,1,0
+10.1126/sciadv.aeg9183,PMC13665996,https://github.com/Bop2000/DAS-DAO,hyperlink,both,1,2026-12-17,200,200,0,1,0
+10.1186/s12859-025-06194-1,PMC12247221,https://github.com/Wang-Bioinformatics-Lab/Baselines_For_Benchmark,plain text,code or model,,,,,,,
+10.1186/s12859-025-06194-1,PMC12247221,https://github.com/Wang-Bioinformatics-Lab/gnps_ml_processing_workflow,plain text,code or model,,,,,,,
+10.1186/s13321-024-00875-4,PMC11264917,https://github.com/TieuLongPhan/SynRBL,hyperlink,both,1,2026-12-17,200,200,1,1,0
+10.1186/s13321-024-00879-0,PMC11267797,https://github.com/snu-micc/BR-SAScore,hyperlink,both,1,2026-12-17,404,,,,
+10.1186/s13321-025-00987-5,PMC11987336,https://github.com/seokhokang/reaction_search,hyperlink,code or model,1,2026-12-17,200,200,1,1,1
+10.1186/s13321-026-01178-6,PMC13112750,https://github.com/clacor/Ilm-NMR-P31,plain text,data,,,,,,,
+10.1186/s13321-026-01220-7,PMC13330161,https://github.com/arer90/ANO_solubility_prediction,hyperlink,both,1,2026-12-17,200,200,1,1,1
+10.1186/s13321-026-01222-5,PMC13383416,https://github.com/aobozhang2025/data-driven-LLM-SAC,hyperlink,both,1,2026-12-17,200,404,,,
+10.1186/s13321-026-01236-z,PMC13495154,https://github.com/EdAguilarB/AsymBench,hyperlink,code or model,1,2026-12-17,200,200,1,1,0
+10.1186/s13321-026-01239-w,PMC13267520,https://github.com/EdgL2/CRUSH,hyperlink,code or model,1,2026-12-17,200,200,0,1,1
+10.1371/journal.pone.0253612,PMC8291653,https://github.com/larsbratholm/champs_kaggle,hyperlink,data,1,2026-12-17,200,200,0,0,0
+10.3389/fchem.2021.800133,PMC8733737,https://github.com/molecularsets/moses,hyperlink,prior resource,0,2026-12-17,200,200,0,1,1
+10.3389/fchem.2021.800133,PMC8733737,https://github.com/wengong-jin/icml18-jtnn,hyperlink,prior resource,0,2026-12-17,200,200,0,0,0
+10.3390/ijms22169099,PMC8396663,https://github.com/PSPhi/CGEN-GPRE,hyperlink,code or model,0,2026-12-17,200,200,0,0,0
+10.3390/jox15060177,PMC12641815,https://github.com/Yasuyuki-Zushi/Mining-Structural-Information,hyperlink,both,1,2026-12-17,200,200,0,0,0
+10.3390/ma19183979,PMC13608456,https://github.com/Stuartor/alsi10mg-gnn,hyperlink,data,1,2026-12-17,200,404,,,
+10.3390/molecules28217380,PMC10648966,https://github.com/yfWang01/DeepMID,hyperlink,both,1,2026-12-17,200,200,0,1,0
+10.3390/polym16172464,PMC11398084,https://github.com/PolymerTg/Polymer-Tg-Machine-Learning,hyperlink,data,1,2026-12-17,200,404,,,
+10.3390/polym18131559,PMC13363835,https://github.com/FSL-AUA/Temperature-model,hyperlink,code or model,1,2026-12-17,200,200,0,0,1
+10.3390/polym18212783,PMC13765724,https://github.com/hjunquan1100/UniPolymer,hyperlink,prior resource,1,2026-12-17,200,200,0,1,1
+10.3762/bjoc.22.46,PMC13159236,https://github.com/jensengroup/HAlator,hyperlink,both,1,2026-12-17,200,200,0,1,1
+10.46471/gigabyte.160,PMC12257954,https://github.com/grimme-lab/xtb,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.46471/gigabyte.160,PMC12257954,https://github.com/qcxms/QCxMS,hyperlink,prior resource,1,2026-12-17,200,200,0,1,0
+10.46471/gigabyte.160,PMC12257954,https://github.com/RECETOX/galaxytools,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.46471/gigabyte.160,PMC12257954,https://github.com/RECETOX/qcxms-dockerfile,hyperlink,code or model,1,2026-12-17,200,200,0,0,0
+10.7717/peerj.19196,PMC11967427,https://github.com/tkitahashi/SAMPdetect,hyperlink,code or model,1,2026-12-17,200,200,0,0,0

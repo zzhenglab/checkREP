@@ -59,8 +59,42 @@ def total(group, key):
     return sum(int(r[key]) for r in group)
 
 
+def repositories(screened):
+    selected = rows('selected')
+    links = rows('repositories')
+    ids = {p['doi']: (p['pmcid'], p['paired']) for p in screened if p['assigned'] == '1'}
+    assert len(selected) == len(ids) == 314
+    assert {p['doi']: (p['pmcid'], p['paired']) for p in selected} == ids
+    assert len({(r['doi'], r['repository'].lower()) for r in links}) == len(links) == 184
+    projects = {r['repository'].lower() for r in links}
+    assert len(projects) == 179 and all(u.startswith('https://github.com/') for u in projects)
+    assert all(ids[r['doi']][0] == r['pmcid'] for r in links)
+    assert Counter(r['source'] for r in links) == {'hyperlink': 173, 'plain text': 11}
+    def papers(predicate):
+        return {r['doi'] for r in links if predicate(r)}
+    linked = papers(lambda r: True)
+    assert len(linked) == 126 and sum(ids[i][1] == '1' for i in linked) == 123
+    for p in selected:
+        records = [r for r in links if r['doi'] == p['doi']]
+        assert len(records) == int(p['github_projects'])
+        assert sorted(r['repository'] for r in records) == sorted(filter(None, p['repositories'].split(' | ')))
+        sources = {r['source'] for r in records}
+        assert p['github'] == ('hyperlink' if 'hyperlink' in sources else 'plain text' if records else 'none found')
+    code = papers(lambda r: r['role'] in ('code or model', 'both'))
+    data = papers(lambda r: r['role'] in ('data', 'both'))
+    assert [len(code), len(data), len(code & data)] == [106, 41, 30]
+    assert len(papers(lambda r: r['http_status'] == '200')) == 120
+    assert len(papers(lambda r: r['readme_status'] == '200')) == 109
+    flags = ['availability_section', 'install_hint', 'run_hint', 'cites_doi']
+    assert [len(papers(lambda r: r[k] == '1')) for k in flags] == [101, 66, 58, 27]
+    assert len(papers(lambda r: r['install_hint'] == r['run_hint'] == '1')) == 43
+    assert len(papers(lambda r: r['cites_doi'] == r['run_hint'] == '1')) == 19
+    print('Selected', len(selected), 'with GitHub', len(linked), 'distinct projects', len(projects))
+
+
 def benchmark():
     screened = rows('screening')
+    repositories(screened)
     assert len({r['doi'].lower() for r in screened}) == len(screened) == 10797
     ids = {r['doi'] for r in screened if r['eligible'] == '1'}
     assert ids == {r['doi'] for r in rows('eligible')} and len(ids) == 5084
