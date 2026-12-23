@@ -102,8 +102,6 @@ Of 314 papers assigned to paired evaluation, 126 cited 179 distinct GitHub proje
 
 [Design and endpoints](docs/design.md) · [10,797 screened DOIs](data/screening.csv) · [5,084 eligible DOIs](data/eligible.csv) · [180 controlled challenges](data/main.csv) · [Recalculate validation](docs/design.md#recalculate-validation)
 
-For the held-out [rerun](data/holdout_rerun.csv), only the aggregate result (26/48) is available. The [article-level inputs](data/holdout_inputs.jsonl) cover the original run (23/48). See [validation methods](docs/design.md#recalculate-validation) for the scoring procedure.
-
 Screening a paper does not imply that an agent attempted to reproduce it.
 
 ## License and copyright
