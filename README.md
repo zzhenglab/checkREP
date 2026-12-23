@@ -107,3 +107,7 @@ Of 314 papers assigned to paired evaluation, 126 cited 179 distinct GitHub proje
 [Design and endpoints](docs/design.md) · [10,797 screened DOIs](data/screening.csv) · [5,084 eligible DOIs](data/eligible.csv) · [180 controlled challenges](data/main.csv) · [Recalculate validation](docs/design.md#recalculate-validation)
 
 The tests aggregate archived outcomes. Screening a paper does not imply that an agent attempted to reproduce it. Each demonstration retains its source and reuse terms.
+
+## License
+
+The original checkREP software is available under the [MIT License](LICENSE). This license does not cover article text, figures, datasets or other third-party materials. See the source notices in each example for attribution and reuse terms.
