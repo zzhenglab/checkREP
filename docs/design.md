@@ -56,7 +56,9 @@ The six defect comparisons use only calculations supported on intact inputs and 
 
 ## Recalculate validation
 
-Run `python scripts/rescore.py` to compute the held-out endpoints. Add `--out validation.csv` to write a new paper-level table. [Scoring inputs](../data/holdout_inputs.jsonl) contain reference pairs, derived quantities, archived calculation outputs and changed-input checks. No pass flags are supplied. An identical release shared by several arms has one read. A and B are intact and damaged. R and C allow automatic editing by Core and Core with the agent, respectively. S and D add one evidence request to R and C.
+The [reported rerun](../data/holdout_rerun.csv) recovered 26 of 48 comparisons (54.2%) with one request to the simulated author. Only the aggregate is available for this run. The archived run has individual records and supports 23 of 48 comparisons. Its case assignments cannot establish which studies changed in the rerun.
+
+Run `python scripts/rescore.py` to compute the archived held-out endpoints. Add `--out validation.csv` to write a new paper-level table. [Scoring inputs](../data/holdout_inputs.jsonl) contain reference pairs, derived quantities, archived calculation outputs and changed-input checks. No pass flags are supplied. An identical release shared by several arms has one read. A and B are intact and damaged. R and C allow automatic editing by Core and Core with the agent, respectively. S and D add one evidence request to R and C.
 
 Every original and modified pair must match its four source coordinates and both values. The original calculation must also recover the derived series, mean, a maximizing record and whether the initial preference was retained. Tolerances are 1e−12 absolute and 1e−8 relative. The single-cell comparison falls back to the automatic result for a reply containing multiple cells. Rescoring uses archived calculations and makes no model calls.
 

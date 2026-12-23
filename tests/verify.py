@@ -178,6 +178,10 @@ def benchmark():
         papers = rows(name) if name == 'main' else rescore.calculate()
         assert len({r['study'] for r in papers}) == len(papers) == size
         if name == 'holdout':
+            reported, = rows('holdout_rerun')
+            assert reported['arm'] == 'agent_request'
+            assert 0 <= int(reported['joint_support']) <= int(reported['studies']) == size
+            assert total(papers, 'agent_request') == 23
             assert Counter(r['group'] for r in papers) == {k: 8 for k in set(r['group'] for r in papers)}
             assert all(r['agent_single'] == r['agent_auto'] for r in papers if r['agent_cells'] > 1)
             continue

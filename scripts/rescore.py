@@ -96,6 +96,12 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, help='Optional new CSV with one row per study')
     args = parser.parse_args()
     rows = calculate(args.input)
+    if args.input.resolve() == INPUT.resolve():
+        with INPUT.with_name('holdout_rerun.csv').open(encoding='utf-8') as stream:
+            summary, = csv.DictReader(stream)
+        print(f"Reported rerun (aggregate only): {summary['arm']} "
+              f"{summary['joint_support']}/{summary['studies']}")
+        print("Recalculated from archived article records:")
     for name in (*ARMS.values(), 'agent_single', 'rules_single'):
         print(f"{name:16} {sum(r[name] for r in rows)}/{len(rows)}")
     if args.out:
