@@ -30,7 +30,7 @@ The supplied questions enable independent attempts using different evidence and 
 
 ## Controlled evidence tests
 
-[main.csv](../data/main.csv) and [holdout.csv](../data/holdout.csv) give archived outcomes by study. They constitute a separate intervention experiment. Their local identifiers do not join to the screening register. The main series contains 120 paired chemical comparisons and 60 response surface refits. There are 30 studies per assigned defect. The 48 held-out studies are analysed separately. These challenges were introduced into copies and say nothing about the prevalence of such problems in the publications.
+[main.csv](../data/main.csv) gives archived outcomes by study for a separate intervention experiment. Its local identifiers do not join to the screening register. The main series contains 120 paired chemical comparisons and 60 response surface refits. There are 30 studies per assigned defect. The 48 held-out studies are analysed separately. These challenges were introduced into copies and say nothing about the prevalence of such problems in the publications.
 
 Each row represents a paper. The experimental unit is the paper throughout. Joint support requires a traceable calculation responsive to modified inputs and recovery of the intended comparison. A correct choice alone is insufficient.
 
@@ -45,6 +45,12 @@ Each row represents a paper. The experimental unit is the paper throughout. Join
 | *_intact_alert, *_intact_edit | Alert or edit on an unaltered control in the main series |
 
 The six defect comparisons use only calculations supported on intact inputs and lost after alteration. This leaves 158 of 180 studies. The agent and rules recovered 2 and 10 automatically, rising to 85 and 56 with a request. Rules recovered more numerical substitutions. A request could return several cells. The two methods received 241 and 131 cells and their difference narrowed when replies were restricted. The experiment does not isolate a model advantage under equal information. [intact.csv](../data/intact.csv) reports alerts and edits. An intact control has no injected defect, but can contain unrelated ambiguities.
+
+## Recalculate validation
+
+Run `python scripts/rescore.py` to compute the held-out endpoints. Add `--out validation.csv` to write a new paper-level table. [Scoring inputs](../data/holdout_inputs.jsonl) contain the reference pairs, derived quantities, anonymized calculation outputs and changed-input checks. No pass flags are supplied. An identical release shared by several arms has one read. A and B are intact and damaged. R and C allow automatic editing by Core and Core with the agent, respectively. S and D add one evidence request to R and C.
+
+Every original and modified pair must match its four source coordinates and both values. The original calculation must also recover the derived series, mean, a maximizing record and whether the initial preference was retained. Tolerances are 1e−12 absolute and 1e−8 relative. The single-cell comparison falls back to the automatic result for a reply containing multiple cells. Rescoring uses archived calculations and makes no model calls.
 
 ## Offline verification
 
