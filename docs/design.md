@@ -2,23 +2,15 @@
 
 ## Literature search
 
-[screening.csv](../data/screening.csv) has one record per DOI in the PubMed Central screen. Each row contains its PMC identifier, year, screening result and five binary indicators. [eligible.csv](../data/eligible.csv) contains the eligible DOIs and four binary indicators from availability statements. `data_request` and `code_request` can overlap. A request accompanied by a public alternative has `mixed_pointer=1`. A request without one has `request_no_pointer=1`. These indicators describe statements, not the outcome of contacting an author. These records describe selection. They do not assess the quality of individual papers.
+[Screening](../data/screening.csv) tracks the initial stratified draw, abstract eligibility, collection, assignment and paired completion by DOI. The draw preceded eligibility screening. Only complete pairs enter the paired analysis.
 
-| Indicator | Articles | Definition |
-| --- | ---: | --- |
-| initial | 2,604 | First stratified draw before abstract eligibility was applied |
-| eligible | 5,084 | Eligible abstracts among all 10,797 records |
-| collection | 1,000 | Research collection within the eligible population |
-| assigned | 314 | Development articles assigned two releases each |
-| paired | 305 | Both development assessments available |
-
-The initial draw and the eligible set overlap in 1,482 articles. The two development releases provided the article and supplements, with additional public evidence for one release. Nine incomplete pairs remain in the register. Screening, assignment and computational support have distinct denominators.
+[Availability statements](../data/eligible.csv) distinguish requests with a public alternative (`mixed_pointer`) from those without one (`request_no_pointer`). Data and code requests may overlap.
 
 ## Paired calculations
 
-Run `python scripts/paired.py`. Join [assessments](../data/assessments.csv) to [selected papers](../data/selected.csv) by DOI. Each DOI must occur exactly once per arm. The article and SI form the `si` arm. The `release` arm additionally permits other public materials. Nine technical losses have no assessment. They remain in the register and exclude their pairs from both denominators.
+Run `python scripts/paired.py` to compare [assessments](../data/assessments.csv) by DOI. The `si` arm received the article and supplement. The `release` arm also had access to other public materials. Technical losses remain in the register.
 
-P, N and I represent the procedure, numerical result and inference. For joint support, every required dimension must be marked `supported` in the same assessment. Indeterminate and contradicted remain separate in the source table. The 58 expanded numerical matches include 24 without procedural support. Requiring the inference as well leaves 33 of 305. The original model identifier was `gpt-6.2-sol`. The table records adjudicated outcomes, without transcripts or the full input collections.
+P, N and I denote procedural, numerical and inferential support. Joint support requires all specified dimensions in the same assessment. The table contains adjudicated outcomes for `gpt-6.2-sol`, without transcripts or full input collections.
 
 ## Independent agent calculations
 
@@ -49,7 +41,7 @@ Each file contains one row per article in that analysis. Use the DOI to identify
 
 ## Controlled evidence tests
 
-[main.csv](../data/main.csv) gives archived outcomes by study for a separate intervention experiment. Its local identifiers do not join to the screening register. The main series contains 120 paired chemical comparisons and 60 response surface refits. There are 30 studies per assigned defect. The 48 held-out studies are analysed separately. These challenges were introduced into copies and say nothing about the prevalence of such problems in the publications.
+[main.csv](../data/main.csv) gives archived outcomes by study for a separate intervention experiment. Its local identifiers do not join to the screening register. The main series contains 120 paired chemical comparisons and 60 response surface refits. There are 30 studies per assigned defect. The held-out cohort is analysed separately. These challenges were introduced into copies and say nothing about the prevalence of such problems in the publications.
 
 Each row represents a paper. The experimental unit is the paper throughout. Joint support requires a traceable calculation responsive to modified inputs and recovery of the intended comparison. A correct choice alone is insufficient.
 
@@ -63,15 +55,19 @@ Each row represents a paper. The experimental unit is the paper throughout. Join
 | agent_single, rules_single | Secondary analysis retaining only existing single-cell requests and reverting other cases to automatic editing |
 | *_intact_alert, *_intact_edit | Alert or edit on an unaltered control in the main series |
 
-The six defect comparisons use only calculations supported on intact inputs and lost after alteration. This leaves 158 of 180 studies. The agent and rules recovered 2 and 10 automatically, rising to 85 and 56 with a request. Rules recovered more numerical substitutions. A request could return several cells. The two methods received 241 and 131 cells and their difference narrowed when replies were restricted. The experiment does not isolate a model advantage under equal information. [intact.csv](../data/intact.csv) reports alerts and edits. An intact control has no injected defect, but can contain unrelated ambiguities.
+Recovery is assessed among calculations lost after alteration. Core alone recovered more numerical substitutions. Requests could return different amounts of information. Restricting replies to a single cell narrowed the difference between methods. [Intact controls](../data/intact.csv) measure alerts and edits without injected defects.
 
 ## Recalculate validation
 
-The [rerun](../data/holdout_rerun.csv) reports 26/48 (aggregate only). Rescoring the [original records](../data/holdout_inputs.jsonl) gives 23/48.
+The [original records](../data/holdout_inputs.jsonl) support article-level rescoring. The [rerun](../data/holdout_rerun.csv) is available only as a summary.
 
-Use `python scripts/rescore.py --out validation.csv` for article-level scores from the original run. An identical release shared by several arms has one read. A and B are intact and damaged. R and C allow automatic editing by Core and Core with the agent, respectively. S and D add one evidence request to R and C.
+```sh
+python scripts/rescore.py --out validation.csv
+```
 
-Every original and modified pair must match its four source coordinates and both values. The original calculation must also recover the derived series, mean, a maximizing record and whether the initial preference was retained. Tolerances are 1e−12 absolute and 1e−8 relative. The single-cell comparison falls back to the automatic result for a reply containing multiple cells. Rescoring uses archived calculations and makes no model calls.
+The CSV contains scores from the original run. Identical releases share a reading. A and B denote intact and altered inputs. R and C apply automatic edits with Core and Core plus the agent, respectively. S and D also allow a request to the simulated author.
+
+Scoring checks source coordinates and paired values before and after input changes. It also checks the derived series, mean, maximizer and retention of the initial choice. Absolute and relative tolerances are 1e−12 and 1e−8. The single-cell analysis uses the automatic result for multi-cell replies.
 
 ## Offline verification
 

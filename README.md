@@ -96,15 +96,11 @@ python scripts/presubmit.py demo/UiO66 --out porous
 
 ## Study data
 
-[GitHub resources for the 314 selected papers](docs/repositories.md) · [Paper list](data/selected.csv) · [Repository links](data/repositories.csv)
+**Literature** · [Screening](data/screening.csv) · [Eligible papers](data/eligible.csv) · [Selected papers](data/selected.csv) · [Repositories](docs/repositories.md)
 
-Of 314 papers assigned to paired evaluation, 126 cited 179 distinct GitHub projects outside their reference lists. The index separates study materials from previously published tools and datasets. Among the 305 papers with complete assessments, 123 cited a GitHub project.
+**Evaluation** · [Study design](docs/design.md) · [Assessments](data/assessments.csv) · [Controlled challenges](data/main.csv)
 
-[Design and endpoints](docs/design.md) · [10,797 screened DOIs](data/screening.csv) · [5,084 eligible DOIs](data/eligible.csv) · [180 controlled challenges](data/main.csv)
-
-Held-out validation: [rerun summary](data/holdout_rerun.csv) · [original records](data/holdout_inputs.jsonl) · [scoring](docs/design.md#recalculate-validation)
-
-Screening a paper does not imply that an agent attempted to reproduce it.
+**Held-out validation** · [Original records](data/holdout_inputs.jsonl) · [Rerun summary](data/holdout_rerun.csv) · [Scoring](docs/design.md#recalculate-validation)
 
 ## License and copyright
 

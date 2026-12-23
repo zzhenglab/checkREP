@@ -1,8 +1,8 @@
-# GitHub resources cited by the 314 selected papers
+# Research repositories
 
-[All papers](../data/selected.csv) · [All paper–project links](../data/repositories.csv) · [Selection and endpoints](design.md)
+[Selected papers](../data/selected.csv) · [Repository links](../data/repositories.csv) · [Study design](design.md)
 
-Among the 314 papers assigned to both release conditions, **126 (40.1%)** gave a GitHub project address outside the bibliography. They pointed to **179 distinct projects** through 184 paper–project associations. Among the 305 papers with both assessments complete, 123 (40.3%) gave an address. Nine papers with an incomplete pair remain in the selection.
+The index distinguishes study materials from previously published resources cited outside the bibliography.
 
 | Field | Assigned | Paired | GitHub address | Code or model | Data | Both |
 |---|---:|---:|---:|---:|---:|---:|
