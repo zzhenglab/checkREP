@@ -1,20 +1,24 @@
 # checkREP
 
-![checkREP, cross-checks the main text, supporting information and data](docs/cover.svg)
+![checkREP compares UiO-66 sample assignments in the article text and Table 1](docs/cover.svg)
 
 Check whether a chemical comparison follows from the records supplied with a paper. checkREP flags missing observations and conflicting sample assignments, writes a separate release and recalculates the comparison. Original files stay unchanged.
 
 ## Quick start
 
-Download the [source ZIP](https://github.com/zzhenglab/checkREP/archive/refs/heads/main.zip) and extract it, or clone the repository. Open a terminal in the extracted folder. With Python 3.11 or later, these two commands need no installation, network connection or API key.
+Download the [source ZIP](https://github.com/zzhenglab/checkREP/archive/refs/heads/main.zip) or clone the repository. Open a terminal in the extracted folder. With Python 3.11 or later, the following commands work offline without installing packages.
 
 ```sh
+python scripts/porosity.py
 python paired.py
 python examples.py
 ```
 
-- **Figure 1.** [628 assignments](data/assessments.csv) yielded 619 assessments and 305 complete pairs. Procedure and numerical result were both supported for 21 papers with the article and SI and 34 with additional materials (11.1%). Fourteen gained support and one lost it. This calculation uses archived scores.
-- **Two chemical calculations.** From individual [source values](demo/paired/SOURCE.md), the partition coefficient RMSE is 0.579420 log P units and the minimum barrier difference is +0.600000 kcal/mol. These examples start after extraction.
+| Command | What it checks |
+| --- | --- |
+| `porosity.py` | Compare pore volumes in the [UiO-66 study](demo/UiO66/SOURCE.md). Two sample assignments differ between the text and Table 1. The preferred derivative by pore volume per BET area depends on the assignment. |
+| `paired.py` | Recalculate procedural, numerical and inferential support from [individual assessments](data/assessments.csv), pairing by DOI. |
+| `examples.py` | Calculate a partition coefficient prediction error and a stereochemical barrier difference from [source values](demo/paired/SOURCE.md). |
 
 ## Run checkREP
 
@@ -49,7 +53,7 @@ python trial.py M10087 --send --model MODEL --out attempt.json
 
 For any other case, provide your own source extracts, for example `python trial.py P10068 --file energies.csv --file methods.txt`. Check the preview before adding the same live options. Use only data you may share. See [input limits and interpretation](docs/design.md#new-attempts). The two bundled extracts are the only cases with supplied inputs for this command.
 
-## Try the cover example
+## Compare the article and SI
 
 Run `python crosscheck.py` from this folder. It compares two DIAD oxidation conditions across [the article and SI](demo/Lam/SOURCE.md) using a [four-row transcription](demo/Lam/comparison.csv). At −35 °C both report 78% yield and 91% ee. At +10 °C the pairs differ. Neither comparison establishes a common batch. The CSV describes the two sources, not an independent measurement. This worked example does not add a study to the benchmark.
 

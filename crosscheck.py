@@ -44,6 +44,6 @@ def check(filename):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Check the two DIAD comparisons illustrated on the cover.')
+    parser = argparse.ArgumentParser(description='Check the two DIAD comparisons in the oxidation study.')
     parser.add_argument('file', nargs='?', default=data / 'comparison.csv')
     check(parser.parse_args().file)
