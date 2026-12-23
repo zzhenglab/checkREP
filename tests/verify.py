@@ -147,7 +147,14 @@ def benchmark():
     assert ids == {r['doi'] for r in rows('eligible')} and len(ids) == 5084
     assert [total(screened, k) for k in ['initial','collection','assigned','paired']] == [2604,1000,314,305]
     assert total([r for r in screened if r['initial']=='1'], 'eligible') == 1482
-    print('Screened', len(screened), 'Eligible', len(ids))
+    availability = rows('eligible')
+    assert len(availability) == len(ids)
+    for item in availability:
+        request = max(int(item[k]) for k in ('data_request', 'code_request'))
+        assert request == int(item['mixed_pointer']) + int(item['request_no_pointer'])
+    by_request = total(availability, 'request_no_pointer')
+    assert (by_request, total(availability, 'mixed_pointer')) == (779, 402)
+    print('Screened', len(screened), 'Eligible', len(ids), 'Request without public alternative', by_request)
     for name, size in [('main',180), ('holdout',48)]:
         papers = rows(name) if name == 'main' else rescore.calculate()
         assert len({r['study'] for r in papers}) == len(papers) == size

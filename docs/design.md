@@ -2,7 +2,7 @@
 
 ## Literature search
 
-[screening.csv](../data/screening.csv) has one record per DOI in the PubMed Central screen. Each row contains its PMC identifier, year, screening result and five binary indicators. [eligible.csv](../data/eligible.csv) is the DOI-only list passing the abstract screen. These records describe selection. They do not assess the quality of individual papers.
+[screening.csv](../data/screening.csv) has one record per DOI in the PubMed Central screen. Each row contains its PMC identifier, year, screening result and five binary indicators. [eligible.csv](../data/eligible.csv) contains the eligible DOIs and four binary indicators from availability statements. `data_request` and `code_request` can overlap. A request accompanied by a public alternative has `mixed_pointer=1`. A request without one has `request_no_pointer=1`. These indicators describe statements, not the outcome of contacting an author. These records describe selection. They do not assess the quality of individual papers.
 
 | Indicator | Articles | Definition |
 | --- | ---: | --- |
