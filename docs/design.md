@@ -14,6 +14,20 @@
 
 The initial draw and the eligible set overlap in 1,482 articles. The two development releases provided the article and supplements, with additional public evidence for one release. Nine incomplete pairs remain in the register. Screening, assignment and computational support have distinct denominators.
 
+## Paired calculations
+
+Run `python paired.py`. Join [assessments](../data/assessments.csv) to [selected papers](../data/selected.csv) by DOI. Each DOI must occur exactly once per arm. The article and SI form the `si` arm. The `release` arm additionally permits other public materials. Nine technical losses have no assessment. They remain in the register and exclude their pairs from both denominators.
+
+P, N and I represent the procedure, numerical result and inference. For joint support, every required dimension must be marked `supported` in the same assessment. Indeterminate and contradicted remain separate in the source table. The 58 expanded numerical matches include 24 without procedural support. Requiring the inference as well leaves 33 of 305. The original model identifier was `gpt-6.2-sol`. The table records adjudicated outcomes, without transcripts or the full input collections.
+
+## New attempts
+
+`trial.py` previews one archived question, its DOI, the instructions and the selected text. The live option uses one OpenAI Responses request with hosted Python, up to four tool calls and 4,096 output tokens. There are no automatic retries. Supply UTF-8 CSV, TSV or TXT files with distinct names, at most 64,000 bytes in total. Explicit files replace the bundled example. Include relevant identifiers, units, conditions and definitions. The script does not download papers, follow links, send the scores or run returned code on your computer.
+
+The output records the requested and returned model IDs, usage, code, text logs and response. Choose a new output filename for each attempt. Keep outputs private because logs can contain source values. Exit 2 indicates an incomplete attempt or absent execution trace. Exit 0 confirms a completed response with a trace. Inspect the executed calculation, eligible population, input sensitivity and units before interpreting the result. No output is scored automatically or added to the historical register.
+
+The supplied questions enable independent attempts using different evidence and models. Recreating the original sessions would require their input bundles, model configuration and assessment procedure. Run `python tests/test_trial.py` to test the interface offline with a simulated API response.
+
 ## Controlled evidence tests
 
 [main.csv](../data/main.csv) and [holdout.csv](../data/holdout.csv) give archived outcomes by study. They constitute a separate intervention experiment. Their local identifiers do not join to the screening register. The main series contains 120 paired chemical comparisons and 60 response surface refits. There are 30 studies per assigned defect. The 48 held-out studies are analysed separately. These challenges were introduced into copies and say nothing about the prevalence of such problems in the publications.

@@ -2,7 +2,52 @@
 
 ![checkREP, cross-checks the main text, supporting information and data](docs/cover.svg)
 
-Check whether a reader can recover a chemical comparison from the evidence supplied with a paper. The local checker reports missing records, inconsistent assignments and unsupported calculations. It writes a separate release and rechecks the resulting table. Original files stay unchanged.
+Check whether a chemical comparison follows from the records supplied with a paper. checkREP flags missing observations and conflicting sample assignments, writes a separate release and recalculates the comparison. Original files stay unchanged.
+
+## Quick start
+
+Download the [source ZIP](https://github.com/zzhenglab/checkREP/archive/refs/heads/main.zip) and extract it, or clone the repository. Open a terminal in the extracted folder. With Python 3.11 or later, these two commands need no installation, network connection or API key.
+
+```sh
+python paired.py
+python examples.py
+```
+
+- **Figure 1.** [628 assignments](data/assessments.csv) yielded 619 assessments and 305 complete pairs. Procedure and numerical result were both supported for 21 papers with the article and SI and 34 with additional materials (11.1%). Fourteen gained support and one lost it. This calculation uses archived scores.
+- **Two chemical calculations.** From individual [source values](demo/paired/SOURCE.md), the partition coefficient RMSE is 0.579420 log P units and the minimum barrier difference is +0.600000 kcal/mol. These examples start after extraction.
+
+## Run checkREP
+
+Use a fresh Python environment. The checker needs only lxml and a CPU. Run the commands below once the environment is active.
+
+```sh
+python -m pip install -r requirements.txt
+python tests/verify.py
+python oxidation.py --out oxidation
+```
+
+Open `oxidation/comparison.json` and `oxidation/release.xml`. The missing record changes the selected entry from 4 to 6 and the estimated major yield from 49.14% to 74.49%. This replays a saved request against a preserved original. Withholding that original or changing the neighbouring record blocks recovery.
+
+The offline tests also recompute the controlled comparison from archived scores (16 to 101 of 180, 6.3-fold). [Design and endpoints](docs/design.md) describes what was deliberately removed and how much evidence was returned. New model calls are optional.
+
+Tested on Windows x64 with Python 3.11.9 and lxml 6.2.1. Creating an environment and installing the dependency took about 8 seconds on the test machine. Allow a few seconds for the offline checks. No GPU is required.
+
+## Try a new agent calculation
+
+Pick one of the [305 questions](data/questions.csv). Preview the exact instructions and input without sending anything.
+
+```sh
+python trial.py M10087
+python trial.py R30075
+```
+
+For a new attempt, choose an OpenAI model with [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter/). Set `OPENAI_API_KEY` in the environment or enter the key at the hidden terminal prompt. Replace `MODEL` with the model ID. The next command sends the question and selected data to OpenAI and incurs API and tool charges.
+
+```sh
+python trial.py M10087 --send --model MODEL --out attempt.json
+```
+
+For any other case, provide your own source extracts, for example `python trial.py P10068 --file energies.csv --file methods.txt`. Check the preview before adding the same live options. Use only data you may share. See [input limits and interpretation](docs/design.md#new-attempts). The two bundled extracts are the only cases with supplied inputs for this command.
 
 ## Try the cover example
 
@@ -18,12 +63,9 @@ The agent prepares one declared table at a time. The Python checker accepts that
 
 ## Run a two-step example
 
-With Python 3.11 or later, run these commands from a terminal.
+From the same folder, compare an incomplete table with a release supported by an original record.
 
 ```sh
-git clone https://github.com/zzhenglab/checkREP.git
-cd checkREP
-python -m pip install -r requirements.txt
 python presubmit.py demo/Missing --out initial
 python presubmit.py demo/Missing --protected demo/Protected/article.xml --out verified
 ```
@@ -49,7 +91,6 @@ Run `python tests/verify.py` to check all three examples and the benchmark count
 | [UiO-66 derivatives](https://doi.org/10.1039/d5ra02802g) | Compare two sample assignments | The order depends on which assignment is used. [Source terms](demo/UiO66/SOURCE.md) restrict reuse of this excerpt to non-commercial purposes. |
 
 ```sh
-python oxidation.py --out oxidation
 python presubmit.py demo/UiO66 --out porous
 ```
 
