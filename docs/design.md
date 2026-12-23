@@ -20,13 +20,24 @@ Run `python scripts/paired.py`. Join [assessments](../data/assessments.csv) to [
 
 P, N and I represent the procedure, numerical result and inference. For joint support, every required dimension must be marked `supported` in the same assessment. Indeterminate and contradicted remain separate in the source table. The 58 expanded numerical matches include 24 without procedural support. Requiring the inference as well leaves 33 of 305. The original model identifier was `gpt-6.2-sol`. The table records adjudicated outcomes, without transcripts or the full input collections.
 
-## New attempts
+## Independent agent calculations
+
+The default command prepares a task locally for an agent of your choice. Only M10087 and R30075 include sample records. For other cases, supply the relevant extracts, for example `python scripts/trial.py P10068 --file energies.csv --file methods.txt`. Provide the printed task to the agent and retain its code and output.
+
+### Optional OpenAI API execution
+
+The `--send` option uses an OpenAI model with Code Interpreter. Set `OPENAI_API_KEY` in the environment or enter it at the hidden terminal prompt. Replace `MODEL` with the model ID. This command transmits the question and selected records to OpenAI and incurs API and tool charges. Share only authorized data.
+
+```sh
+python scripts/trial.py M10087 --send --model MODEL --out attempt.json
+```
+
 
 `scripts/trial.py` previews one archived question, its DOI, the instructions and the selected text. The live option uses one OpenAI Responses request with hosted Python, up to four tool calls and 4,096 output tokens. There are no automatic retries. Supply UTF-8 CSV, TSV or TXT files with distinct names, at most 64,000 bytes in total. Explicit files replace the bundled example. Include relevant identifiers, units, conditions and definitions. The script does not download papers, follow links, send the scores or run returned code on your computer.
 
 The output records the requested and returned model IDs, usage, code, text logs and response. Choose a new output filename for each attempt. Keep outputs private because logs can contain source values. Exit 2 indicates an incomplete attempt or absent execution trace. Exit 0 confirms a completed response with a trace. Inspect the executed calculation, eligible population, input sensitivity and units before interpreting the result. No output is scored automatically or added to the historical register.
 
-The supplied questions enable independent attempts using different evidence and models. Recreating the original sessions would require their input bundles, model configuration and assessment procedure. Run `python tests/test_scripts/trial.py` to test the interface offline with a simulated API response.
+The supplied questions enable independent attempts using different evidence and models. Recreating the original sessions would require their input bundles, model configuration and assessment procedure. Run `python tests/test_trial.py` to test the interface offline with a simulated API response.
 
 ## Chemical comparisons
 

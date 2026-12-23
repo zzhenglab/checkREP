@@ -20,7 +20,7 @@ python scripts/examples.py
 | `scripts/paired.py` | Recalculate procedural, numerical and inferential support from [individual assessments](data/assessments.csv), pairing by DOI. |
 | `scripts/examples.py` | Calculate a partition coefficient prediction error and a stereochemical barrier difference from [source values](demo/paired/SOURCE.md). |
 
-## Run checkREP
+## Installation and verification
 
 Use a fresh Python environment. The checker needs only lxml and a CPU. Run the commands below once the environment is active.
 
@@ -36,36 +36,32 @@ The offline tests also recompute the controlled comparison from archived scores.
 
 Tested on Windows x64 with Python 3.11.9 and lxml 6.2.1. Creating an environment and installing the dependency took about 8 seconds on the test machine. Allow a few seconds for the offline checks. No GPU is required.
 
-## Try a new agent calculation
+## Independent reproduction with an agent
 
-Pick one of the [305 questions](data/questions.csv). Preview the exact instructions and input without sending anything.
+Select one of the [305 research questions](data/questions.csv). Give the question and its source records to an agent that can read the inputs and execute code. Ask it to report the calculation, the underlying observations and the chemical conclusion.
+
+The following commands prepare two example tasks locally. Each prints the instructions, question, DOI and records for a separate agent session. No API key is required.
 
 ```sh
 python scripts/trial.py M10087
 python scripts/trial.py R30075
 ```
 
-For a new attempt, choose an OpenAI model with [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter/). Set `OPENAI_API_KEY` in the environment or enter the key at the hidden terminal prompt. Replace `MODEL` with the model ID. The next command sends the question and selected data to OpenAI and incurs API and tool charges.
+For other questions, supply the relevant records with `--file`. See [input requirements and optional API execution](docs/design.md#independent-agent-calculations).
 
-```sh
-python scripts/trial.py M10087 --send --model MODEL --out attempt.json
-```
-
-For any other case, provide your own source extracts, for example `python scripts/trial.py P10068 --file energies.csv --file methods.txt`. Check the preview before adding the same live options. Use only data you may share. See [input limits and interpretation](docs/design.md#new-attempts). The two bundled extracts are the only cases with supplied inputs for this command.
-
-## Compare the article and SI
+## Consistency between the article and supplementary information
 
 Run `python scripts/crosscheck.py` from this folder. It compares two DIAD oxidation conditions across [the article and SI](demo/Lam/SOURCE.md) using a [four-row transcription](demo/Lam/comparison.csv). At −35 °C both report 78% yield and 91% ee. At +10 °C the pairs differ. Neither comparison establishes a common batch. The CSV describes the two sources, not an independent measurement. This worked example does not add a study to the benchmark.
 
-## Use an agent
+## Agent-assisted manuscript assessment
 
 Give a file-capable agent this instruction and attach the manuscript, SI and supporting tables.
 
-> Use https://github.com/zzhenglab/checkREP and follow SKILL.md. Cross-check the main text, SI and data for chemical consistency. Match each sample, condition, unit and reported value to its source. Trace each value to its source, run the calculation, and tell me which missing record or conflicting assignment could change the choice. Preserve the originals and provide the report.
+> Use https://github.com/zzhenglab/checkREP and follow SKILL.md. Cross-check the main text, SI and data for chemical consistency. Trace each sample, condition, unit and reported value to its source. Run the calculation and identify any missing record or conflicting assignment that could change the chemical choice. Preserve the originals and provide the report.
 
 The agent prepares one declared table at a time. The Python checker accepts that table and its scope. It cannot certify a whole paper, establish experimental provenance from numbers alone or execute authors’ programs.
 
-## Run a two-step example
+## Verification before and after record recovery
 
 From the same folder, compare an incomplete table with a release supported by an original record.
 
@@ -76,15 +72,15 @@ python scripts/presubmit.py demo/Missing --protected demo/Protected/article.xml 
 
 Open initial/report.html and verified/report.html. The first run deliberately returns exit code 2. One measurement from [Table 3 of the Congo red adsorption study](demo/Missing/SOURCE.md) was removed for this demonstration. Only the second run can retrieve the original value of 32.63% and refit the response surface. The reported and recalculated predictions remain separate.
 
-## Check your own comparison
+## Verification of a user-supplied comparison
 
 Copy a suitable example into a new directory. Replace the example article.xml and scope.json with your own records. Follow [the input guide](SKILL.md). Run `python scripts/presubmit.py my_paper --out audit`. Choose a new output directory for every run.
 
-For a check against an independent CSV, try `python scripts/presubmit.py demo/Molecules --map demo/molecule_map.json --out linked`. The illustrative data are synthetic. Match by sample identifier, even if row order differs. A discrepancy with the source blocks a supported release.
+For verification against an independent CSV, run `python scripts/presubmit.py demo/Molecules --map demo/molecule_map.json --out linked`. The illustrative data are synthetic. Match by sample identifier, even if row order differs. A discrepancy with the source blocks a supported release.
 
 Read report.html for alerts and report.json for calculation details. Exit codes 0, 1 and 2 indicate a completed calculation, unsupported input and an unresolved check, respectively. A completed calculation can still have scientific limitations. The default run is offline and requires no API key. The agent guide and CSV cross-check are deployment aids and were not evaluated as interventions in the paper.
 
-## Reproduce three published-table examples
+## Reproduction of published calculations
 
 Run `python tests/verify.py` to check all three examples and the benchmark counts offline. The omissions were introduced in copies for these tests.
 

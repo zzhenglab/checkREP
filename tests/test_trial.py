@@ -19,6 +19,8 @@ class Trial(unittest.TestCase):
                 self.assertEqual(trial.main(), 0)
             send.assert_not_called()
             self.assertIn("SM46", stream.getvalue())
+            self.assertNotIn("Code Interpreter", stream.getvalue())
+            self.assertNotIn("OpenAI", stream.getvalue())
             self.assertNotIn("assessments.csv", stream.getvalue())
 
     def test_user_input(self):
