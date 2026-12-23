@@ -4,7 +4,7 @@ import csv
 from decimal import Decimal
 from xml.etree import ElementTree as ET
 
-data = Path(__file__).resolve().parent / 'demo' / 'Lam'
+data = Path(__file__).resolve().parents[1] / 'demo' / 'Lam'
 
 
 def check(filename):

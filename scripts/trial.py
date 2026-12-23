@@ -10,7 +10,7 @@ import warnings
 
 from paired import questions
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 64000
 INSTRUCTIONS = (
     "Independently address the scientific question using only the supplied records. "

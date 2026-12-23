@@ -1,8 +1,8 @@
-"""Recompute the paired article counts in Figure 1 from the individual assessments."""
+"""Recompute paired article counts from individual assessments."""
 import csv
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 ARMS = ("si", "release")
 DIMENSIONS = ("procedure", "numerical", "inference")
 CRITERIA = {"P": (0,), "N": (1,), "I": (2,), "P+N": (0, 1), "P+N+I": (0, 1, 2)}

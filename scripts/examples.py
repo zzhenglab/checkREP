@@ -3,7 +3,7 @@ import csv
 import math
 from pathlib import Path
 
-FOLDER = Path(__file__).resolve().parent / "demo" / "paired"
+FOLDER = Path(__file__).resolve().parents[1] / "demo" / "paired"
 REFERENCE = {"M10087": (0.58, 0.005, "log P units"), "R30075": (0.6, 0.05, "kcal/mol")}
 
 
