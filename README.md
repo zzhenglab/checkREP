@@ -104,6 +104,6 @@ python presubmit.py demo/UiO66 --out porous
 
 Of 314 papers assigned to paired evaluation, 126 cited 179 distinct GitHub projects outside their reference lists. The index separates study materials from previously published tools and datasets. Among the 305 papers with complete assessments, 123 cited a GitHub project.
 
-[Design and endpoints](docs/design.md) · [10,797 screened DOIs](data/screening.csv) · [5,084 eligible DOIs](data/eligible.csv) · [180 controlled challenges](data/main.csv) · [48 held-out studies](data/holdout.csv)
+[Design and endpoints](docs/design.md) · [10,797 screened DOIs](data/screening.csv) · [5,084 eligible DOIs](data/eligible.csv) · [180 controlled challenges](data/main.csv) · [Recalculate validation](docs/design.md#recalculate-validation)
 
 The tests aggregate archived outcomes. Screening a paper does not imply that an agent attempted to reproduce it. Each demonstration retains its source and reuse terms.

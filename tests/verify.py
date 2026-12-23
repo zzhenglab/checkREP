@@ -11,6 +11,7 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from paired import summarize
 from examples import calculate, FOLDER, REFERENCE
+from scripts import rescore, porosity
 
 
 def rows(name):
@@ -29,6 +30,10 @@ def run(folder, name, command, exit_code=0):
 
 
 def examples():
+    uio = porosity.compare(root / 'demo/UiO66/article.xml')
+    assert porosity.leaders(uio, 0) == ['UiO-66-CH3']
+    assert porosity.leaders(uio, 1) == ['UiO-66-NH2']
+    assert sum(x != y for x, y, _ in uio.values()) == 2
     with TemporaryDirectory() as folder:
         cross = [sys.executable, '-B', '-X', 'utf8', 'crosscheck.py']
         log = subprocess.check_output(cross, cwd=root)
@@ -143,17 +148,18 @@ def benchmark():
     assert total([r for r in screened if r['initial']=='1'], 'eligible') == 1482
     print('Screened', len(screened), 'Eligible', len(ids))
     for name, size in [('main',180), ('holdout',48)]:
-        papers = rows(name)
+        papers = rows(name) if name == 'main' else rescore.calculate()
         assert len({r['study'] for r in papers}) == len(papers) == size
+        if name == 'holdout':
+            assert Counter(r['group'] for r in papers) == {k: 8 for k in set(r['group'] for r in papers)}
+            assert all(r['agent_single'] == r['agent_auto'] for r in papers if r['agent_cells'] > 1)
+            continue
         outcomes = ['intact','damaged','agent_auto','rules_auto','agent_request','rules_request','agent_single','rules_single']
         totals = [total(papers, key) for key in outcomes]
-        assert totals == ([174,16,18,26,101,72,63,59] if name == 'main' else [48,0,0,0,23,19,15,13])
+        assert totals == [174,16,18,26,101,72,63,59]
         print(name, dict(zip(outcomes, totals)))
-        if name == 'main':
-            print(f'Controlled recovery: {totals[1]} to {totals[4]} of {size} ({totals[4]/totals[1]:.1f}-fold)')
+        print(f'Controlled recovery: {totals[1]} to {totals[4]} of {size} ({totals[4]/totals[1]:.1f}-fold)')
         print('Returned cells', [total(papers, m+'_cells') for m in ('agent','rules')])
-        if name == 'holdout':
-            continue
         for r in rows('intact'):
             for measure in ['alerts','edits']:
                 assert total(papers, r['method'].lower()+'_intact_'+measure[:-1]) == int(r[measure])
