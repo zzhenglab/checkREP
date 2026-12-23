@@ -16,17 +16,17 @@ The initial draw and the eligible set overlap in 1,482 articles. The two develop
 
 ## Paired calculations
 
-Run `python paired.py`. Join [assessments](../data/assessments.csv) to [selected papers](../data/selected.csv) by DOI. Each DOI must occur exactly once per arm. The article and SI form the `si` arm. The `release` arm additionally permits other public materials. Nine technical losses have no assessment. They remain in the register and exclude their pairs from both denominators.
+Run `python scripts/paired.py`. Join [assessments](../data/assessments.csv) to [selected papers](../data/selected.csv) by DOI. Each DOI must occur exactly once per arm. The article and SI form the `si` arm. The `release` arm additionally permits other public materials. Nine technical losses have no assessment. They remain in the register and exclude their pairs from both denominators.
 
 P, N and I represent the procedure, numerical result and inference. For joint support, every required dimension must be marked `supported` in the same assessment. Indeterminate and contradicted remain separate in the source table. The 58 expanded numerical matches include 24 without procedural support. Requiring the inference as well leaves 33 of 305. The original model identifier was `gpt-6.2-sol`. The table records adjudicated outcomes, without transcripts or the full input collections.
 
 ## New attempts
 
-`trial.py` previews one archived question, its DOI, the instructions and the selected text. The live option uses one OpenAI Responses request with hosted Python, up to four tool calls and 4,096 output tokens. There are no automatic retries. Supply UTF-8 CSV, TSV or TXT files with distinct names, at most 64,000 bytes in total. Explicit files replace the bundled example. Include relevant identifiers, units, conditions and definitions. The script does not download papers, follow links, send the scores or run returned code on your computer.
+`scripts/trial.py` previews one archived question, its DOI, the instructions and the selected text. The live option uses one OpenAI Responses request with hosted Python, up to four tool calls and 4,096 output tokens. There are no automatic retries. Supply UTF-8 CSV, TSV or TXT files with distinct names, at most 64,000 bytes in total. Explicit files replace the bundled example. Include relevant identifiers, units, conditions and definitions. The script does not download papers, follow links, send the scores or run returned code on your computer.
 
 The output records the requested and returned model IDs, usage, code, text logs and response. Choose a new output filename for each attempt. Keep outputs private because logs can contain source values. Exit 2 indicates an incomplete attempt or absent execution trace. Exit 0 confirms a completed response with a trace. Inspect the executed calculation, eligible population, input sensitivity and units before interpreting the result. No output is scored automatically or added to the historical register.
 
-The supplied questions enable independent attempts using different evidence and models. Recreating the original sessions would require their input bundles, model configuration and assessment procedure. Run `python tests/test_trial.py` to test the interface offline with a simulated API response.
+The supplied questions enable independent attempts using different evidence and models. Recreating the original sessions would require their input bundles, model configuration and assessment procedure. Run `python tests/test_scripts/trial.py` to test the interface offline with a simulated API response.
 
 ## Controlled evidence tests
 
@@ -48,7 +48,7 @@ The six defect comparisons use only calculations supported on intact inputs and 
 
 ## Recalculate validation
 
-Run `python scripts/rescore.py` to compute the held-out endpoints. Add `--out validation.csv` to write a new paper-level table. [Scoring inputs](../data/holdout_inputs.jsonl) contain the reference pairs, derived quantities, anonymized calculation outputs and changed-input checks. No pass flags are supplied. An identical release shared by several arms has one read. A and B are intact and damaged. R and C allow automatic editing by Core and Core with the agent, respectively. S and D add one evidence request to R and C.
+Run `python scripts/rescore.py` to compute the held-out endpoints. Add `--out validation.csv` to write a new paper-level table. [Scoring inputs](../data/holdout_inputs.jsonl) contain reference pairs, derived quantities, archived calculation outputs and changed-input checks. No pass flags are supplied. An identical release shared by several arms has one read. A and B are intact and damaged. R and C allow automatic editing by Core and Core with the agent, respectively. S and D add one evidence request to R and C.
 
 Every original and modified pair must match its four source coordinates and both values. The original calculation must also recover the derived series, mean, a maximizing record and whether the initial preference was retained. Tolerances are 1e−12 absolute and 1e−8 relative. The single-cell comparison falls back to the automatic result for a reply containing multiple cells. Rescoring uses archived calculations and makes no model calls.
 

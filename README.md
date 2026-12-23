@@ -10,15 +10,15 @@ Download the [source ZIP](https://github.com/zzhenglab/checkREP/archive/refs/hea
 
 ```sh
 python scripts/porosity.py
-python paired.py
-python examples.py
+python scripts/paired.py
+python scripts/examples.py
 ```
 
 | Command | What it checks |
 | --- | --- |
-| `porosity.py` | Compare pore volumes in the [UiO-66 study](demo/UiO66/SOURCE.md). Two sample assignments differ between the text and Table 1. The preferred derivative by pore volume per BET area depends on the assignment. |
-| `paired.py` | Recalculate procedural, numerical and inferential support from [individual assessments](data/assessments.csv), pairing by DOI. |
-| `examples.py` | Calculate a partition coefficient prediction error and a stereochemical barrier difference from [source values](demo/paired/SOURCE.md). |
+| `scripts/porosity.py` | Compare pore volumes in the [UiO-66 study](demo/UiO66/SOURCE.md). Two sample assignments differ between the text and Table 1. The preferred derivative by pore volume per BET area depends on the assignment. |
+| `scripts/paired.py` | Recalculate procedural, numerical and inferential support from [individual assessments](data/assessments.csv), pairing by DOI. |
+| `scripts/examples.py` | Calculate a partition coefficient prediction error and a stereochemical barrier difference from [source values](demo/paired/SOURCE.md). |
 
 ## Run checkREP
 
@@ -27,12 +27,12 @@ Use a fresh Python environment. The checker needs only lxml and a CPU. Run the c
 ```sh
 python -m pip install -r requirements.txt
 python tests/verify.py
-python oxidation.py --out oxidation
+python scripts/oxidation.py --out oxidation
 ```
 
 Open `oxidation/comparison.json` and `oxidation/release.xml`. The missing record changes the selected entry from 4 to 6 and the estimated major yield from 49.14% to 74.49%. This replays a saved request against a preserved original. Withholding that original or changing the neighbouring record blocks recovery.
 
-The offline tests also recompute the controlled comparison from archived scores (16 to 101 of 180, 6.3-fold). [Design and endpoints](docs/design.md) describes what was deliberately removed and how much evidence was returned. New model calls are optional.
+The offline tests also recompute the controlled comparison from archived scores. [Design and endpoints](docs/design.md) describes what was deliberately removed and how much evidence was returned. New model calls are optional.
 
 Tested on Windows x64 with Python 3.11.9 and lxml 6.2.1. Creating an environment and installing the dependency took about 8 seconds on the test machine. Allow a few seconds for the offline checks. No GPU is required.
 
@@ -41,21 +41,21 @@ Tested on Windows x64 with Python 3.11.9 and lxml 6.2.1. Creating an environment
 Pick one of the [305 questions](data/questions.csv). Preview the exact instructions and input without sending anything.
 
 ```sh
-python trial.py M10087
-python trial.py R30075
+python scripts/trial.py M10087
+python scripts/trial.py R30075
 ```
 
 For a new attempt, choose an OpenAI model with [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter/). Set `OPENAI_API_KEY` in the environment or enter the key at the hidden terminal prompt. Replace `MODEL` with the model ID. The next command sends the question and selected data to OpenAI and incurs API and tool charges.
 
 ```sh
-python trial.py M10087 --send --model MODEL --out attempt.json
+python scripts/trial.py M10087 --send --model MODEL --out attempt.json
 ```
 
-For any other case, provide your own source extracts, for example `python trial.py P10068 --file energies.csv --file methods.txt`. Check the preview before adding the same live options. Use only data you may share. See [input limits and interpretation](docs/design.md#new-attempts). The two bundled extracts are the only cases with supplied inputs for this command.
+For any other case, provide your own source extracts, for example `python scripts/trial.py P10068 --file energies.csv --file methods.txt`. Check the preview before adding the same live options. Use only data you may share. See [input limits and interpretation](docs/design.md#new-attempts). The two bundled extracts are the only cases with supplied inputs for this command.
 
 ## Compare the article and SI
 
-Run `python crosscheck.py` from this folder. It compares two DIAD oxidation conditions across [the article and SI](demo/Lam/SOURCE.md) using a [four-row transcription](demo/Lam/comparison.csv). At −35 °C both report 78% yield and 91% ee. At +10 °C the pairs differ. Neither comparison establishes a common batch. The CSV describes the two sources, not an independent measurement. This worked example does not add a study to the benchmark.
+Run `python scripts/crosscheck.py` from this folder. It compares two DIAD oxidation conditions across [the article and SI](demo/Lam/SOURCE.md) using a [four-row transcription](demo/Lam/comparison.csv). At −35 °C both report 78% yield and 91% ee. At +10 °C the pairs differ. Neither comparison establishes a common batch. The CSV describes the two sources, not an independent measurement. This worked example does not add a study to the benchmark.
 
 ## Use an agent
 
@@ -70,17 +70,17 @@ The agent prepares one declared table at a time. The Python checker accepts that
 From the same folder, compare an incomplete table with a release supported by an original record.
 
 ```sh
-python presubmit.py demo/Missing --out initial
-python presubmit.py demo/Missing --protected demo/Protected/article.xml --out verified
+python scripts/presubmit.py demo/Missing --out initial
+python scripts/presubmit.py demo/Missing --protected demo/Protected/article.xml --out verified
 ```
 
 Open initial/report.html and verified/report.html. The first run deliberately returns exit code 2. One measurement from [Table 3 of the Congo red adsorption study](demo/Missing/SOURCE.md) was removed for this demonstration. Only the second run can retrieve the original value of 32.63% and refit the response surface. The reported and recalculated predictions remain separate.
 
 ## Check your own comparison
 
-Copy a suitable example into a new directory. Replace the example article.xml and scope.json with your own records. Follow [the input guide](SKILL.md). Run `python presubmit.py my_paper --out audit`. Choose a new output directory for every run.
+Copy a suitable example into a new directory. Replace the example article.xml and scope.json with your own records. Follow [the input guide](SKILL.md). Run `python scripts/presubmit.py my_paper --out audit`. Choose a new output directory for every run.
 
-For a check against an independent CSV, try `python presubmit.py demo/Molecules --map demo/molecule_map.json --out linked`. The illustrative data are synthetic. Match by sample identifier, even if row order differs. A discrepancy with the source blocks a supported release.
+For a check against an independent CSV, try `python scripts/presubmit.py demo/Molecules --map demo/molecule_map.json --out linked`. The illustrative data are synthetic. Match by sample identifier, even if row order differs. A discrepancy with the source blocks a supported release.
 
 Read report.html for alerts and report.json for calculation details. Exit codes 0, 1 and 2 indicate a completed calculation, unsupported input and an unresolved check, respectively. A completed calculation can still have scientific limitations. The default run is offline and requires no API key. The agent guide and CSV cross-check are deployment aids and were not evaluated as interventions in the paper.
 
@@ -95,7 +95,7 @@ Run `python tests/verify.py` to check all three examples and the benchmark count
 | [UiO-66 derivatives](https://doi.org/10.1039/d5ra02802g) | Compare two sample assignments | The order depends on which assignment is used. [Source terms](demo/UiO66/SOURCE.md) restrict reuse of this excerpt to non-commercial purposes. |
 
 ```sh
-python presubmit.py demo/UiO66 --out porous
+python scripts/presubmit.py demo/UiO66 --out porous
 ```
 
 ## Study data

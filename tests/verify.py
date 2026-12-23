@@ -8,10 +8,10 @@ import shutil
 from tempfile import TemporaryDirectory
 
 root = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(root))
+sys.path.insert(0, str(root / 'scripts'))
 from paired import summarize
 from examples import calculate, FOLDER, REFERENCE
-from scripts import rescore, porosity
+import rescore, porosity
 
 
 def rows(name):
@@ -21,7 +21,8 @@ def rows(name):
 
 def run(folder, name, command, exit_code=0):
     output = Path(folder) / name
-    result = subprocess.run([sys.executable, '-B', '-X', 'utf8', *command, '--out', str(output)],
+    script, *args = command
+    result = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(root / 'scripts' / script), *args, '--out', str(output)],
                             cwd=root, capture_output=True, text=True, encoding='utf-8')
     if result.returncode != exit_code:
         raise RuntimeError(result.stdout + result.stderr)
@@ -35,7 +36,7 @@ def examples():
     assert porosity.leaders(uio, 1) == ['UiO-66-NH2']
     assert sum(x != y for x, y, _ in uio.values()) == 2
     with TemporaryDirectory() as folder:
-        cross = [sys.executable, '-B', '-X', 'utf8', 'crosscheck.py']
+        cross = [sys.executable, '-B', '-X', 'utf8', 'scripts/crosscheck.py']
         log = subprocess.check_output(cross, cwd=root)
         assert b'-35' in log and log.count(b'not established') == 2
         assert b'ee match' in log and b'ee differ' in log
