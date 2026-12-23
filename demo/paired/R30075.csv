@@ -1,0 +1,13 @@
+transition_state,multiplicity,barrier_kcal_per_mol
+S-TS1III,3,13.4
+S-TS2III,3,5.3
+S-TS3III,3,16.1
+R-TS1III,3,6.5
+R-TS2III,3,4.7
+R-TS3III,3,18.1
+S-TS1I,1,8.4
+S-TS2I,1,13.7
+S-TS3I,1,12.9
+R-TS1I,1,7.6
+R-TS2I,1,13.7
+R-TS3I,1,9.0
