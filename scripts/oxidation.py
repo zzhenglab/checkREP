@@ -5,7 +5,7 @@ import json,argparse,math,re
 import planning as checker
 from custody import response,count
 from release import text
-data=Path(__file__).resolve().parent/'demo'/'Lam'
+data=Path(__file__).resolve().parents[1]/'demo'/'Lam'
 def analyse(b):
  t=xml.fromstring(b,xml.XMLParser(resolve_entities=False,no_network=True))
  rows=t.findall('.//tbody/tr')

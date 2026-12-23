@@ -109,10 +109,10 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('source',help='demo or a directory with article.xml and scope.json')
  p.add_argument('--proposal',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--rules',action='store_true')
- a=p.parse_args();d=Path(__file__).resolve().parent/'UiO66'if a.source=='demo'else Path(a.source)
+ a=p.parse_args();d=Path(__file__).resolve().parents[1]/'demo'/'UiO66'if a.source=='demo'else Path(a.source)
  if not d.is_dir()or a.out.exists()or a.out.resolve().is_relative_to(d.resolve()):p.error('Supply a source folder and a new, separate output folder.')
  if a.proposal and a.rules:p.error('Choose a proposal or the deterministic option.')
- prop=a.proposal or (d/'projection.json'if a.source=='demo'and not a.rules else None)
+ prop=a.proposal
  r=compute(d/'article.xml',d/'scope.json',prop,a.out)
  print(r['status'],'|',a.out/'report.json')
  if r['status']=='blocked':print(r['alerts'][0]['reason']);return 2
